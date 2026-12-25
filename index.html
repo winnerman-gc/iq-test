@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-Part Reasoning Test</title>
+<style>/* The test uses one light theme, so every person sees the same drawings. */
+:root { color-scheme: light; --ink:#191919; --mute:#5f5f5f; --line:#dcdcdc; --page:#f5f6f8; --card:#fff; --blue:#1b64be; --mark:#257de0; --soft:#e8f1fc; --good:#006c10; --bad:#b32425; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; }
+header { display:flex; justify-content:space-between; gap:16px; max-width:920px; margin:0 auto; padding:14px 20px 8px; color:var(--mute); font-size:14px; }
+#count { font-variant-numeric:tabular-nums; }
+#bar { max-width:880px; margin:0 auto; height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
+#bar i { display:block; height:100%; width:100%; background:var(--mark); transform-origin:left; }
+#bar.low i { background:#dc3c3d; }
+main { max-width:920px; margin:0 auto; padding:20px 20px 60px; outline:none; }
+h1 { font-size:30px; line-height:1.2; margin:16px 0 8px; letter-spacing:-.01em; text-wrap:balance; }
+h2 { font-size:20px; margin:32px 0 8px; }
+h3 { font-size:16px; margin:20px 0 4px; }
+p { margin:0 0 12px; max-width:68ch; }
+ul { margin:0 0 12px; padding-left:20px; max-width:68ch; } li { margin:4px 0; }
+.mute { color:var(--mute); } .small { font-size:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin:16px 0; }
+.note { background:var(--soft); border-radius:8px; padding:12px 16px; margin:16px 0; }
+button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); padding:10px 18px; min-height:44px; }
+button:hover { border-color:var(--mark); }
+button:focus-visible, input:focus-visible { outline:3px solid #84b9f3; outline-offset:2px; }
+button.go { background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600; }
+button.go:hover { background:#1757ac; }
+button:disabled { opacity:.45; cursor:default; }
+.row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px; }
+label.f { display:block; margin:12px 0; font-weight:600; }
+label.f input { display:block; margin-top:6px; font:inherit; padding:9px 12px; width:120px; border:1px solid #9a9a9a; border-radius:8px; }
+fieldset { border:0; padding:0; margin:12px 0; } legend { font-weight:600; padding:0; } fieldset label { margin-right:20px; }
+.ask { font-size:19px; margin:8px 0 16px; text-align:center; max-width:none; }
+.stem { margin:0 auto 20px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+.stem.matrix { width:min(340px,100%); } .stem.rotation { width:210px; } .stem svg { display:block; width:100%; height:auto; }
+.stem.word { width:fit-content; max-width:100%; font-size:27px; font-weight:600; text-align:center; padding:18px 32px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.steps { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; width:fit-content; max-width:100%; }
+.steps figure { margin:0; width:128px; text-align:center; font-size:13px; color:var(--mute); }
+.opts { display:grid; gap:10px; margin:0 auto; } .opts button { position:relative; padding:8px; background:#fff; }
+.opts button[aria-pressed=true] { border-color:var(--blue); box-shadow:0 0 0 2px var(--blue); background:var(--soft); }
+.opts button.right { border-color:var(--good); box-shadow:0 0 0 2px var(--good); } .opts button.wrong { border-color:var(--bad); box-shadow:0 0 0 2px var(--bad); }
+.opts svg { display:block; width:100%; height:auto; pointer-events:none; }
+.opts .k { position:absolute; left:7px; top:4px; font-size:12px; color:var(--mute); }
+.opts.matrix { grid-template-columns:repeat(4,1fr); max-width:480px; } .opts.matrix button { padding:20px 14px 8px; }
+.opts.rotation, .opts.folding { grid-template-columns:repeat(5,1fr); max-width:860px; } .opts.rotation button, .opts.folding button { padding:20px 6px 8px; }
+.opts.vocab, .opts.analogy { max-width:420px; } .opts.vocab button, .opts.analogy button { text-align:left; padding:10px 14px 10px 36px; } .opts.vocab .k, .opts.analogy .k { left:14px; top:12px; }
+.next { display:flex; justify-content:center; gap:12px; margin-top:20px; min-height:46px; }
+.fb { text-align:center; min-height:26px; font-weight:600; margin:14px auto 0; max-width:60ch; } .fb.ok { color:var(--good); } .fb.no { color:var(--bad); }
+input.num { display:block; margin:0 auto; font:600 26px system-ui,sans-serif; text-align:center; width:200px; padding:10px; border:2px solid #9a9a9a; border-radius:8px; }
+.big { height:150px; display:grid; place-items:center; font-size:88px; font-weight:600; font-variant-numeric:tabular-nums; }
+.big.msg { font-size:24px; font-weight:500; text-align:center; } .typed { min-height:56px; text-align:center; font-size:34px; letter-spacing:.25em; font-variant-numeric:tabular-nums; border-bottom:2px solid #9a9a9a; width:min(440px,100%); margin:0 auto 16px; overflow-wrap:anywhere; }
+.pad { display:grid; grid-template-columns:repeat(3,72px); gap:8px; justify-content:center; } .pad button { font-size:20px; padding:8px; }
+.key { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:560px; margin:0 auto; }
+.key div { background:#fff; border:1px solid var(--line); border-radius:10px; text-align:center; padding:10px 6px; } .key b { display:block; font-size:22px; } .key svg { width:42px; height:42px; margin:0 3px; }
+.probe { width:120px; height:120px; margin:0 auto 24px; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:16px; }
+.speed { display:grid; gap:12px; max-width:560px; margin:20px auto 0; grid-auto-flow:column; grid-auto-columns:1fr; } .speed button { font-size:24px; min-height:64px; touch-action:manipulation; }
+.arrows { height:170px; width:min(520px,100%); margin:0 auto; display:grid; place-items:center; } .arrows svg { width:100%; }
+.hero { display:grid; grid-template-columns:auto 1fr; gap:32px; align-items:center; } .hero .n { font-size:76px; line-height:1; font-weight:600; letter-spacing:-.02em; }
+table { border-collapse:collapse; width:100%; font-size:15px; } th, td { text-align:left; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); vertical-align:top; } th { font-weight:600; color:var(--mute); font-size:13px; } td.r, th.r { text-align:right; padding-right:20px; font-variant-numeric:tabular-nums; }
+.scroll { overflow-x:auto; } .chart { position:relative; } .chart svg { display:block; width:100%; height:auto; font-family:inherit; }
+#tip { position:absolute; pointer-events:none; background:#191919; color:#fff; font-size:13px; line-height:1.4; padding:7px 10px; border-radius:6px; max-width:250px; z-index:3; }
+@media (max-width:640px) { h1 { font-size:25px; } .hero { grid-template-columns:1fr; gap:12px; } .opts.rotation, .opts.folding { grid-template-columns:repeat(3,1fr); } .stem.word { font-size:21px; padding:14px 16px; } .steps figure { width:96px; } .key svg { width:28px; height:28px; margin:0 1px; } .card { padding:16px; } }
+@media print { body { background:#fff; font-size:12px; } .noprint { display:none !important; } .card { break-inside:avoid; border-color:#bbb; } main { padding:0; max-width:none; } }
+</style>
+</head>
+<body>
+<header id="top" hidden><span id="where"></span><span id="count"></span></header>
+<div id="bar" hidden><i></i></div>
+<main id="app" tabindex="-1"></main>
+<script>// Item generators. Each generator takes a random source and a slot number.
+// A slot fixes the rule type and the difficulty, so every form is parallel.
+(function (root) {
+  'use strict';
+
+  // ---------- random numbers ----------
+  function hash(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function rng(seed) {
+    let a = hash(String(seed));
+    const f = () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    f.int = (lo, hi) => lo + Math.floor(f() * (hi - lo + 1));
+    f.pick = (arr) => arr[Math.floor(f() * arr.length)];
+    f.shuffle = (arr) => {
+      const x = arr.slice();
+      for (let i = x.length - 1; i > 0; i--) {
+        const j = Math.floor(f() * (i + 1));
+        [x[i], x[j]] = [x[j], x[i]];
+      }
+      return x;
+    };
+    return f;
+  }
+
+  // Item difficulty per slot, in standard deviation units of ability.
+  // The values convert published pass rates of similar items. Nobody has measured these exact items.
+  const SLOTS = {
+    // Matrix: Matzen 2010 (pass rates of 840 puzzles), Pahor 2019, Webb 2023.
+    matrix: [-2.1, -1.8, -1.65, -1.25, -1.1, -0.6, -0.5, -0.4, -0.2, 0.5, 0.55, 0.65, 1.0, 1.1, 1.15, 1.4, 1.7, 2.05],
+    // Series: Loe 2018, Sun 2019, Condon and Revelle 2014.
+    series: [-2.5, -2.2, -1.7, -0.9, -0.8, -0.7, -0.6, -0.5, -0.1, 0.5, 0.6, 1.0, 1.3, 1.6, 2.4],
+    // Rotation: Caissie 2009, Luo 2026. This is the weakest evidence.
+    rotation: [-1.6, -1.3, -0.7, -0.2, 0.4, 0.5, 0.9, 1.2, 1.4, 1.7],
+    // Folding: VZ-2 results in online adults, Ariel and Moffat 2017, Johnson O'Connor 1988.
+    folding: [-1.9, -1.4, -1.1, -0.6, -0.3, 0.2, 0.5, 0.7, 0.9, 1.2, 1.5, 2.1],
+  };
+  // Series rules from easy to hard, as the published data order them.
+  const SERIES_RULE = [0, 1, 2, 3, 4, 7, 8, 5, 6, 10, 9, 12, 11, 13, 14];
+
+  const INK = '#1a1a1a';
+  const n1 = (v) => Math.round(v * 10) / 10;
+
+  // ---------- matrix reasoning ----------
+  const SHAPES = ['circle', 'square', 'triangle', 'star', 'cross'];
+  const OUTERS = ['circle', 'square', 'diamond'];
+  const FILLS = ['#ffffff', '#9a9a9a', INK];
+  const OFILLS = ['#ffffff', '#d6d6d6', '#a6a6a6'];
+
+  function shapeSvg(kind, x, y, r, fill, rot) {
+    const at = `fill="${fill}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"`;
+    const poly = (pts) => `<polygon points="${pts.map((p) => `${n1(x + p[0] * r)},${n1(y + p[1] * r)}`).join(' ')}" ${at}/>`;
+    if (kind === 'circle') return `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" ${at}/>`;
+    if (kind === 'square') return poly([[-0.88, -0.88], [0.88, -0.88], [0.88, 0.88], [-0.88, 0.88]]);
+    if (kind === 'diamond') return poly([[0, -1.1], [1.1, 0], [0, 1.1], [-1.1, 0]]);
+    if (kind === 'triangle') return poly([[0, -1], [1, 0.8], [-1, 0.8]]);
+    if (kind === 'star') {
+      const p = [];
+      for (let i = 0; i < 10; i++) {
+        const q = i % 2 ? 0.45 : 1.1;
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        p.push([q * Math.cos(a), q * Math.sin(a)]);
+      }
+      return poly(p);
+    }
+    if (kind === 'cross') {
+      const w = 0.34;
+      return poly([[-w, -1], [w, -1], [w, -w], [1, -w], [1, w], [w, w], [w, 1], [-w, 1], [-w, w], [-1, w], [-1, -w], [-w, -w]]);
+    }
+    if (kind === 'arrow') {
+      return `<g transform="rotate(${rot * 45} ${x} ${y})">` +
+        poly([[0, -1], [0.7, -0.1], [0.26, -0.1], [0.26, 1], [-0.26, 1], [-0.26, -0.1], [-0.7, -0.1]]) + '</g>';
+    }
+    return '';
+  }
+
+  const LAYOUT = {
+    1: [[0, 0]], 2: [[-1, 0], [1, 0]], 3: [[-1, 0.8], [1, 0.8], [0, -0.8]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+    5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1]],
+    7: [[-1, -1], [0, -1], [1, -1], [0, 0], [-1, 1], [0, 1], [1, 1]],
+    8: [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]],
+    9: [[-1, -1], [0, -1], [1, -1], [-1, 0], [0, 0], [1, 0], [-1, 1], [0, 1], [1, 1]],
+  };
+  // Eight line segments that a cell can hold.
+  const SEGS = [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1], [-1, -1, 1, 1], [1, -1, -1, 1], [0, -1, 0, 1], [-1, 0, 1, 0]];
+  const ring = (p) => [Math.sin((p * Math.PI) / 4), -Math.cos((p * Math.PI) / 4)];
+
+  function cellInner(s) {
+    let o = '';
+    if (s.outer !== undefined) {
+      o += shapeSvg(OUTERS[s.outer], 50, 50, 43, OFILLS[s.ofill || 0]);
+    }
+    if (s.shape !== undefined) {
+      const cnt = s.count || 1;
+      const base = cnt === 1 ? 32 : cnt <= 4 ? 15 : 11;
+      const r = s.size !== undefined ? [12, 21, 32][s.size] : base;
+      const gap = cnt <= 4 ? 21 : 29;
+      for (const [dx, dy] of LAYOUT[cnt]) {
+        o += shapeSvg(SHAPES[s.shape], 50 + dx * gap, 50 + dy * gap, r, FILLS[s.fill || 0]);
+      }
+    }
+    if (s.rot !== undefined) o += shapeSvg('arrow', 50, 50, 34, FILLS[s.fill || 0], s.rot);
+    if (s.lines !== undefined) {
+      const k = s.outer !== undefined || s.dots !== undefined ? 19 : 26;
+      SEGS.forEach((g, i) => {
+        if (s.lines & (1 << i)) {
+          o += `<line x1="${50 + g[0] * k}" y1="${50 + g[1] * k}" x2="${50 + g[2] * k}" y2="${50 + g[3] * k}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+        }
+      });
+    }
+    if (s.dots !== undefined) {
+      for (let i = 0; i < 8; i++) {
+        if (s.dots & (1 << i)) {
+          const [dx, dy] = ring(i);
+          o += `<circle cx="${n1(50 + dx * 42)}" cy="${n1(50 + dy * 42)}" r="5" fill="${INK}"/>`;
+        }
+      }
+    }
+    const inn = s.outer !== undefined; const tr = inn ? 23 : 34; const tw = inn ? 5 : 6.5;
+    if (s.outer === undefined && s.tok0 !== undefined) {
+      o += `<circle cx="50" cy="50" r="34" fill="none" stroke="#c9c9c9" stroke-width="1.5"/>`;
+    }
+    if (s.tok0 !== undefined) {
+      const [dx, dy] = ring(s.tok0);
+      o += `<circle cx="${n1(50 + dx * tr)}" cy="${n1(50 + dy * tr)}" r="${inn ? 6 : 7.5}" fill="${INK}" stroke="${INK}" stroke-width="2"/>`;
+    }
+    if (s.tok1 !== undefined) {
+      const [dx, dy] = ring(s.tok1);
+      o += `<rect x="${n1(50 + dx * tr - tw)}" y="${n1(50 + dy * tr - tw)}" width="${2 * tw}" height="${2 * tw}" fill="#fff" stroke="${INK}" stroke-width="${inn ? 2.5 : 3}"/>`;
+    }
+    return o;
+  }
+  const cellSvg = (s) => `<svg viewBox="0 0 100 100" role="img" aria-label="Pattern">${cellInner(s)}</svg>`;
+
+  function matrixSvg(cells) {
+    let o = '<svg viewBox="0 0 330 330" role="img" aria-label="Pattern grid with one empty cell">';
+    for (let i = 0; i < 9; i++) {
+      const x = (i % 3) * 110 + 5;
+      const y = Math.floor(i / 3) * 110 + 5;
+      o += `<rect x="${x - 3}" y="${y - 3}" width="106" height="106" rx="6" fill="#fff" stroke="#c9c9c9" stroke-width="1.5"/>`;
+      if (i < 8) o += `<g transform="translate(${x} ${y})">${cellInner(cells[i])}</g>`;
+      else o += `<text x="${x + 50}" y="${y + 68}" text-anchor="middle" font-size="52" font-family="sans-serif" fill="#257de0">?</text>`;
+    }
+    return o + '</svg>';
+  }
+
+  const bits = (m) => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; };
+  const MASKOPS = {
+    or: (a, b) => a | b, and: (a, b) => a & b, xor: (a, b) => a ^ b,
+    aNotB: (a, b) => a & ~b, bNotA: (a, b) => b & ~a, first: (a) => a, second: (a, b) => b,
+  };
+  // Rows of masks in which only one operation explains the first two rows.
+  function maskRows(R, op, nb, lo, hi) {
+    for (;;) {
+      const rows = [];
+      const rnd = () => { let m; do { m = R.int(1, (1 << nb) - 1); } while (bits(m) < lo || bits(m) > hi); return m; };
+      for (let r = 0; r < 3; r++) {
+        const a = rnd(); const b = rnd();
+        rows.push([a, b, MASKOPS[op](a, b)]);
+      }
+      if (rows.some(([a, b, c]) => !c || a === b || c === a || c === b || !(a & b) || !(a & ~b) || !(b & ~a) || bits(c) > 6)) continue;
+      const fit = Object.keys(MASKOPS).filter((k) => rows.slice(0, 2).every(([a, b, c]) => MASKOPS[k](a, b) === c));
+      if (fit.length !== 1) continue;
+      if (new Set(rows.flat()).size < 7) continue;
+      return rows;
+    }
+  }
+  // All results of switching the chosen bits on or off.
+  function bitAlts(R, row, nb, k) {
+    const [a, b, c] = row;
+    const both = []; const rest = [];
+    for (let i = 0; i < nb; i++) ((a & b) & (1 << i) ? both : rest).push(i);
+    const flips = R.shuffle(both).slice(0, 1).concat(R.shuffle(rest.concat(both.slice(1)))).slice(0, k);
+    const out = [];
+    for (let m = 0; m < 1 << k; m++) {
+      let v = c;
+      flips.forEach((f, i) => { if (m & (1 << i)) v ^= 1 << f; });
+      out.push(v);
+    }
+    return out[0] === c && out.every((v) => v) && new Set(out).size === out.length ? out : null;
+  }
+
+  const latin = (R, vals, k) => { const p = R.shuffle(vals).slice(0, 3); return (r, c) => p[(r + k * c) % 3]; };
+  const perRow = (R, vals) => { const p = R.shuffle(vals).slice(0, 3); return (r) => p[r]; };
+
+  function moveRule(R, step) {
+    const starts = R.shuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, 3);
+    return (r, c) => (((starts[r] + step * c) % 8) + 8) % 8;
+  }
+
+  function matrixSpec(R, slot) {
+    const S5 = [0, 1, 2, 3, 4]; const T = [0, 1, 2];
+    const alt = (vals, v, k) => R.shuffle(vals.filter((x) => x !== v)).slice(0, k);
+    const f = {}; let flips = null;
+    const val = (a) => f[a](2, 2);
+    const k1 = R.pick([1, 2]); const k2 = 3 - k1;
+    const nx = (a, vals, k) => [a, [val(a)].concat(alt(vals, val(a), k))];
+    switch (slot) {
+      case 0: { const fl = R.int(0, 2); f.shape = perRow(R, S5); f.fill = () => fl; flips = [nx('shape', S5, 3), nx('fill', T, 1)]; break; }
+      case 1: { f.shape = perRow(R, S5); f.count = (r, c) => c + 1; const fl = R.int(0, 2); f.fill = () => fl; flips = [nx('count', [1, 2, 4], 1), nx('shape', S5, 3)]; break; }
+      case 3: { f.shape = latin(R, S5, k1); const fl = R.int(0, 2); f.fill = () => fl; flips = [nx('shape', S5, 3), nx('fill', T, 1)]; break; }
+      case 2: { const up = R.pick([0, 1]); f.shape = perRow(R, S5); f.size = (r, c) => (up ? c : 2 - c); const fl = R.int(0, 2); f.fill = () => fl; flips = [nx('size', T, 1), nx('shape', S5, 1), nx('fill', T, 1)]; break; }
+      case 4: { f.shape = latin(R, S5, k1); const p = R.pick([[0, 1, 2], [2, 1, 0]]); f.fill = (r, c) => p[c]; flips = [nx('shape', S5, 3), nx('fill', T, 1)]; break; }
+      case 5: { const st = R.pick([1, 3, -1, -3]); f.rot = moveRule(R, st); const fl = R.int(0, 2); f.fill = () => fl; flips = [nx('rot', [0, 1, 2, 3, 4, 5, 6, 7], 3), nx('fill', T, 1)]; break; }
+      case 6: { f.shape = latin(R, S5, k1); f.fill = latin(R, T, k2); const s = f.shape; flips = [['shape', [s(2, 2), s(2, 0), s(2, 1), alt(S5, -1, 5).find((x) => ![0, 1, 2].some((c) => s(2, c) === x))]], nx('fill', T, 1)]; break; }
+      case 7: {
+        let rows;
+        // Reject numbers that also follow a rule down the columns.
+        const down = ([a, b, c]) => {
+          const two = (f) => f(0) && f(1); const setOf = (x) => x.slice().sort().join();
+          return two((j) => a[j] + b[j] === c[j]) || two((j) => Math.abs(a[j] - b[j]) === c[j]) || two((j) => a[j] === b[j] && b[j] === c[j]) ||
+            two((j) => b[j] - a[j] === c[j] - b[j] && b[j] - a[j] === b[0] - a[0]) || two((j) => setOf([a[j], b[j], c[j]]) === setOf([a[0], b[0], c[0]]));
+        };
+        do { rows = T.map(() => { const a = R.int(1, 5); const b = R.int(1, 4); return [a, b, a + b]; }); }
+        while (rows.some((x) => x[2] > 8 || x[2] - x[1] === x[1] - x[0] || x[0] === x[1]) || new Set(rows.map((x) => x[2])).size < 3 || rows[0][0] === rows[1][0] || down(rows));
+        f.count = (r, c) => rows[r][c]; const sh = R.int(0, 2); f.shape = () => sh; const fl = R.int(0, 2); f.fill = () => fl;
+        const v = rows[2][2];
+        flips = [['count', [v].concat(R.shuffle([v - 1, v + 1, v - 2, v > 7 ? v - 3 : v + 2].filter((x) => x > 0 && x < 10)).slice(0, 3))], nx('fill', T, 1)]; break;
+      }
+      case 8: { f.tok0 = moveRule(R, R.pick([2, 3, -2, -3])); flips = [nx('tok0', [0, 1, 2, 3, 4, 5, 6, 7], 7)]; break; }
+      case 9: case 12: case 13: {
+        const rows = maskRows(R, slot === 9 ? 'or' : slot === 12 ? 'and' : 'xor', 8, slot === 12 ? 4 : 2, slot === 12 ? 6 : 4);
+        f.lines = (r, c) => rows[r][c]; const a = bitAlts(R, rows[2], 8, 3); if (!a) return null; flips = [['lines', a]]; break;
+      }
+      case 10: { f.shape = latin(R, S5, k1); f.fill = latin(R, T, k2); f.size = latin(R, T, R.pick([k1, k2])); flips = [nx('shape', S5, 1), nx('fill', T, 1), nx('size', T, 1)]; break; }
+      case 11: case 14: {
+        const s0 = R.pick([1, 2, 3]); const s1 = -R.pick([1, 2, 3]);
+        f.tok0 = moveRule(R, s0); f.tok1 = moveRule(R, s1);
+        for (const r of T) for (const c of T) if (f.tok0(r, c) === f.tok1(r, c)) return null;
+        const all = R.shuffle([0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x !== val('tok0') && x !== val('tok1')));
+        if (slot === 11) flips = [['tok0', [val('tok0')].concat(all.slice(0, 3))], ['tok1', [val('tok1'), all[3]]]];
+        else { f.outer = latin(R, T, k1); flips = [['tok0', [val('tok0'), all[0]]], ['tok1', [val('tok1'), all[1]]], nx('outer', T, 1)]; }
+        break;
+      }
+      case 15: case 16: {
+        const rows = maskRows(R, 'xor', 8, 2, 4); f.lines = (r, c) => rows[r][c];
+        f.ofill = latin(R, T, k1);
+        const a = bitAlts(R, rows[2], 8, 2); if (!a) return null;
+        if (slot === 15) { const o = R.int(0, 2); f.outer = () => o; flips = [['lines', a], nx('ofill', T, 1)]; }
+        else { f.outer = latin(R, T, k2); flips = [['lines', a], nx(R.pick(['ofill', 'outer']), T, 1)]; }
+        break;
+      }
+      case 17: {
+        const rows = maskRows(R, 'xor', 8, 2, 4); const rw2 = maskRows(R, R.pick(['and', 'xor']), 8, 3, 5);
+        f.lines = (r, c) => rows[r][c]; f.dots = (r, c) => rw2[r][c];
+        const a = bitAlts(R, rows[2], 8, 2); const b = bitAlts(R, rw2[2], 8, 1); if (!a || !b) return null;
+        flips = [['lines', a], ['dots', b]]; break;
+      }
+    }
+    return { f, flips };
+  }
+
+  function genMatrix(R, slot) {
+    for (;;) {
+      const sp = matrixSpec(R, slot);
+      if (!sp) continue;
+      const cells = [];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        const s = {}; for (const a in sp.f) s[a] = sp.f[a](r, c); cells.push(s);
+      }
+      let opts = [Object.assign({}, cells[8])];
+      for (const [a, vals] of sp.flips) opts = vals.flatMap((v) => opts.map((o) => Object.assign({}, o, { [a]: v })));
+      const right = JSON.stringify(cells[8]);
+      opts = R.shuffle(opts);
+      const answer = opts.findIndex((o) => JSON.stringify(o) === right);
+      if (answer < 0 || opts.length !== 8) continue;
+      return { type: 'matrix', cells: cells.slice(0, 8), optionStates: opts, stem: matrixSvg(cells), options: opts.map(cellSvg), answer };
+    }
+  }
+
+  // ---------- number series ----------
+  function genSeries(R, slot) {
+    const p = (...a) => R.int(...a);
+    let s = []; let n = 6;
+    const run = (first, next, len) => { const o = [first]; while (o.length < len) o.push(next(o[o.length - 1], o.length, o)); return o; };
+    switch (SERIES_RULE[slot]) {
+      case 0: { const d = p(3, 9); s = run(p(2, 15), (x) => x + d, 6); n = 5; break; }
+      case 1: { const d = p(4, 9); s = run(p(60, 95), (x) => x - d, 6); n = 5; break; }
+      case 2: { const m = p(2, 3); s = run(p(2, 5), (x) => x * m, 6); n = 5; break; }
+      case 3: { const a = p(2, 4); const k = p(1, 3); s = run(p(2, 12), (x, i) => x + a + k * (i - 1), 7); break; }
+      case 4: { const a = p(6, 11); const b = p(2, 4); s = run(p(5, 20), (x, i) => (i % 2 ? x + a : x - b), 8); n = 7; break; }
+      case 5: { const a = p(2, 6); const b = p(3, 8); const x = p(3, 12); const y = p(50, 80); s = Array.from({ length: 9 }, (_, i) => (i % 2 ? y - b * ((i - 1) / 2) : x + a * (i / 2))); n = 8; break; }
+      case 6: { const k = R.pick([-1, 1, 2, 3]); s = run(p(3, 6), (x) => 2 * x + k, 7); break; }
+      case 7: { const a = p(2, 6); const b = p(3, 9); s = [a, b]; while (s.length < 8) s.push(s[s.length - 1] + s[s.length - 2]); n = 7; break; }
+      case 8: { const c = R.pick([-3, -2, -1, 1, 2, 3, 4, 5]); const o = p(1, 3); s = Array.from({ length: 7 }, (_, i) => (i + o + 1) ** 2 + c); break; }
+      case 9: { const k = p(1, 4); s = run(p(6, 9), (x, i) => (i % 2 ? x * 2 : x - k), 8); n = 7; break; }
+      case 10: { const a = p(5, 9); const x = p(Math.max(20, 4 * a - 8), 40); const y = p(2, 4); s = Array.from({ length: 9 }, (_, i) => (i % 2 ? y * 2 ** ((i - 1) / 2) : x - a * (i / 2) + 10)); n = 8; break; }
+      case 11: { const c = R.pick([-1, 1, 2, 3, 4]); const m = R.pick([0, 1, 2]); s = Array.from({ length: 7 }, (_, i) => (i + 1) ** 3 + m * (i + 1) + c); break; }
+      case 12: { const k = R.pick([-1, 1, 2, 3]); s = [p(2, 5), p(4, 8)]; while (s.length < 8) s.push(s[s.length - 1] + s[s.length - 2] + k); n = 7; break; }
+      case 13: { const k = p(1, 3); s = run(p(2, 4), (x, i) => x * i + k, 7); break; }
+      case 14: { const ds = (x) => String(x).split('').reduce((q, d) => q + +d, 0); 
+        // Reject a start whose odd and even terms both rise by equal steps.
+        const flat = (x) => x.every((v, i) => i < 2 || v - x[i - 1] === x[1] - x[0]);
+        do { s = run(p(23, 58), (x) => x + ds(x), 8); } while (flat([s[0], s[2], s[4], s[6]]) && flat([s[1], s[3], s[5]]));
+        n = 7; break;
+      }
+    }
+    const shown = s.slice(0, n);
+    return { type: 'series', shown, answer: s[n] };
+  }
+
+  // ---------- mental rotation ----------
+  const ROTS = (() => {
+    const out = [];
+    for (const perm of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) {
+      for (let sg = 0; sg < 8; sg++) {
+        const s = [sg & 1 ? -1 : 1, sg & 2 ? -1 : 1, sg & 4 ? -1 : 1];
+        const inv = (perm[0] > perm[1]) + (perm[0] > perm[2]) + (perm[1] > perm[2]);
+        if ((inv % 2 ? -1 : 1) * s[0] * s[1] * s[2] === 1) out.push((v) => [s[0] * v[perm[0]], s[1] * v[perm[1]], s[2] * v[perm[2]]]);
+      }
+    }
+    return out;
+  })();
+  const isTurn = (r) => { const z = r([0, 0, 1]); return z[2] === 1 && r([1, 0, 0])[0] !== 1; };
+  const isIdent = (r) => r([1, 2, 3]).join() === '1,2,3';
+  const norm = (cs) => {
+    const mn = [0, 1, 2].map((i) => Math.min(...cs.map((c) => c[i])));
+    return cs.map((c) => c.map((v, i) => v - mn[i])).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  };
+  const canon = (cs) => ROTS.map((r) => JSON.stringify(norm(cs.map(r)))).sort()[0];
+  const mirror = (cs) => cs.map(([x, y, z]) => [-x, y, z]);
+
+  const AZ = 0.62; const EL = 0.5;
+  const VIEW = [Math.cos(EL) * Math.cos(AZ), Math.cos(EL) * Math.sin(AZ), Math.sin(EL)];
+  const RIGHT = [-Math.sin(AZ), Math.cos(AZ), 0];
+  const UP = [-Math.sin(EL) * Math.cos(AZ), -Math.sin(EL) * Math.sin(AZ), Math.cos(EL)];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+  // Smallest visible share over all cubes, seen from the fixed camera.
+  function minVisible(cs) {
+    const tot = VIEW[0] + VIEW[1] + VIEW[2];
+    let worst = 1;
+    for (const c of cs) {
+      let vis = 0;
+      for (let ax = 0; ax < 3; ax++) {
+        let ok = 0;
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+          const p = [0, 0, 0]; p[ax] = c[ax] + 1; p[(ax + 1) % 3] = c[(ax + 1) % 3] + (i + 0.5) / 4; p[(ax + 2) % 3] = c[(ax + 2) % 3] + (j + 0.5) / 4;
+          let hit = false;
+          for (const d of cs) {
+            if (d === c) continue;
+            let t0 = 1e-6; let t1 = 1e9;
+            for (let k = 0; k < 3; k++) { t0 = Math.max(t0, (d[k] - p[k]) / VIEW[k]); t1 = Math.min(t1, (d[k] + 1 - p[k]) / VIEW[k]); }
+            if (t1 > t0 + 1e-6) { hit = true; break; }
+          }
+          if (!hit) ok++;
+        }
+        vis += (VIEW[ax] / tot) * (ok / 16);
+      }
+      worst = Math.min(worst, vis);
+    }
+    return worst;
+  }
+
+  function cubesSvg(cs) {
+    const S = 20;
+    const pr = (p) => [dot(p, RIGHT) * S, -dot(p, UP) * S];
+    const sorted = cs.slice().sort((a, b) => dot(a, VIEW) - dot(b, VIEW));
+    const shade = ['#b9cfe8', '#7fa3cc', '#eef4fb'];
+    let x0 = 1e9; let y0 = 1e9; let x1 = -1e9; let y1 = -1e9; let o = '';
+    for (const c of sorted) for (let ax = 0; ax < 3; ax++) {
+      const pts = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => {
+        const p = [0, 0, 0]; p[ax] = c[ax] + 1; p[(ax + 1) % 3] = c[(ax + 1) % 3] + u; p[(ax + 2) % 3] = c[(ax + 2) % 3] + v;
+        const q = pr(p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
+        return `${n1(q[0])},${n1(q[1])}`;
+      });
+      o += `<polygon points="${pts.join(' ')}" fill="${shade[ax]}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
+    }
+    const box = 124; const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2; const w = Math.max(box, x1 - x0 + 8, y1 - y0 + 8);
+    return `<svg viewBox="${n1(cx - w / 2)} ${n1(cy - w / 2)} ${n1(w)} ${n1(w)}" role="img" aria-label="Cube figure">${o}</svg>`;
+  }
+
+  const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  const adj = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1;
+  function chain(R, total, arms) {
+    for (;;) {
+      const lens = Array(arms).fill(1); let left = total - 1 - arms;
+      while (left > 0) { const i = R.int(0, arms - 1); if (lens[i] < 3) { lens[i]++; left--; } }
+      const cs = [[0, 0, 0]]; let prev = null; const axes = new Set();
+      for (const L of lens) {
+        let d; do { d = R.pick(DIRS); } while (prev && dot(d, prev) !== 0);
+        axes.add(d.findIndex((v) => v)); prev = d;
+        for (let i = 0; i < L; i++) { const l = cs[cs.length - 1]; cs.push([l[0] + d[0], l[1] + d[1], l[2] + d[2]]); }
+      }
+      if (axes.size < 3) continue;
+      let ok = true;
+      for (let i = 0; i < cs.length && ok; i++) for (let j = i + 2; j < cs.length; j++) if (adj(cs[i], cs[j]) || cs[i].join() === cs[j].join()) { ok = false; break; }
+      if (ok) return cs;
+    }
+  }
+  // Move one end cube to make a close but wrong figure.
+  function nudge(R, cs) {
+    for (let t = 0; t < 60; t++) {
+      const c = (R() < 0.5 ? cs.slice() : cs.slice().reverse()).slice(0, -1);
+      const end = c[R.pick([0, c.length - 1])]; const d = R.pick(DIRS);
+      const q = [end[0] + d[0], end[1] + d[1], end[2] + d[2]];
+      if (c.filter((x) => adj(x, q)).length === 1 && !c.some((x) => x.join() === q.join())) return c.concat([q]);
+    }
+    return null;
+  }
+
+  const ROTSPEC = [
+    { n: 5, arms: 3, mir: 0, near: 0, turn: 1 }, { n: 6, arms: 3, mir: 0, near: 0, turn: 1 }, { n: 7, arms: 3, mir: 0, near: 1, turn: 1 },
+    { n: 7, arms: 3, mir: 1, near: 1, turn: 1 }, { n: 8, arms: 4, mir: 0, near: 1, turn: 0 }, { n: 8, arms: 4, mir: 1, near: 1, turn: 1 },
+    { n: 8, arms: 4, mir: 1, near: 1, turn: 0 }, { n: 9, arms: 4, mir: 1, near: 2, turn: 0 }, { n: 10, arms: 4, mir: 1, near: 2, turn: 0 },
+    { n: 10, arms: 5, mir: 1, near: 2, turn: 0 },
+  ];
+  function genRotation(R, slot) {
+    const sp = ROTSPEC[slot]; const MINV = 0.3;
+    // Return up to max different drawings in which every cube is easy to see.
+    const views = (cs, turn, max) => {
+      const out = [];
+      for (const r of R.shuffle(ROTS.filter((q) => (turn ? isTurn(q) || isIdent(q) : true)))) {
+        const v = norm(cs.map(r));
+        if (out.some((o) => JSON.stringify(o) === JSON.stringify(v)) || minVisible(v) < MINV) continue;
+        out.push(v); if (out.length === max) break;
+      }
+      return out;
+    };
+    for (;;) {
+      const base = chain(R, sp.n, sp.arms); const key = canon(base);
+      if (canon(mirror(base)) === key) continue;
+      const tv = views(base, sp.turn, 2); if (tv.length < 2) continue;
+      const wrong = []; const seen = new Set([key]); const add = (c) => { if (!c) return; const k = canon(c); if (!seen.has(k)) { const v = views(c, sp.turn, 1); if (v.length) { seen.add(k); wrong.push(v[0]); } } };
+      if (sp.mir) add(mirror(base)); else seen.add(canon(mirror(base)));
+      let guard = 0;
+      while (wrong.length < 4 && guard++ < 80) {
+        // Short chains give too few different figures. Then moved end cubes fill the list.
+        const nearNow = (sp.near && wrong.length < 1 + sp.near * 2) || guard > 40;
+        const c = nearNow ? nudge(R, base) : chain(R, sp.n, sp.arms);
+        if (c && sp.mir && R() < 0.5) add(mirror(c)); else add(c);
+      }
+      if (wrong.length < 4) continue;
+      const opts = R.shuffle([{ c: tv[1], ok: 1 }].concat(wrong.map((c) => ({ c }))));
+      return { type: 'rotation', target: tv[0], optionCubes: opts.map((o) => o.c), stem: cubesSvg(tv[0]), options: opts.map((o) => cubesSvg(o.c)), answer: opts.findIndex((o) => o.ok) };
+    }
+  }
+
+  // ---------- paper folding ----------
+  // A layer is a polygon on the table plus the map from table to unfolded paper.
+  // The paper is 8 by 8. Holes sit at odd coordinates.
+  const LINES = [];
+  for (const v of [2, 4, 6]) { LINES.push({ k: 'v', a: 1, b: 0, c: -v }, { k: 'h', a: 0, b: 1, c: -v }); }
+  LINES.push({ k: 'd', a: 1, b: 1, c: -8 }, { k: 'd', a: 1, b: -1, c: 0 });
+  LINES.push({ k: 'c', a: 1, b: 1, c: -4 }, { k: 'c', a: 1, b: 1, c: -12 }, { k: 'c', a: 1, b: -1, c: 4 }, { k: 'c', a: 1, b: -1, c: -4 });
+  const side = (l, p) => l.a * p[0] + l.b * p[1] + l.c;
+  const reflect = (l, p) => { const t = (2 * side(l, p)) / (l.a * l.a + l.b * l.b); return [p[0] - t * l.a, p[1] - t * l.b]; };
+  function clip(poly, l, sgn) {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]; const q = poly[(i + 1) % poly.length]; const a = sgn * side(l, p); const b = sgn * side(l, q);
+      if (a >= -1e-9) out.push(p);
+      if ((a > 1e-9 && b < -1e-9) || (a < -1e-9 && b > 1e-9)) { const t = a / (a - b); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+    }
+    return out;
+  }
+  const area = (p) => { let s = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; s += p[i][0] * q[1] - q[0] * p[i][1]; } return Math.abs(s) / 2; };
+  function inside(poly, p) {
+    let sg = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i]; const b = poly[(i + 1) % poly.length]; const c = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+      if (Math.abs(c) < 1e-6) return false;
+      if (sg && Math.sign(c) !== sg) return false; sg = Math.sign(c);
+    }
+    return true;
+  }
+  const CENT = []; for (const x of [1, 3, 5, 7]) for (const y of [1, 3, 5, 7]) CENT.push([x, y]);
+  const FINE = []; for (let x = 0.37; x < 8; x += 0.5) for (let y = 0.21; y < 8; y += 0.5) FINE.push([x, y]);
+
+  function fold(layers, l, sgn) {
+    const keep = []; const flap = [];
+    for (const L of layers) {
+      const k = clip(L.poly, l, sgn); if (k.length > 2 && area(k) > 0.01) keep.push({ poly: k, back: L.back, map: L.map });
+      const f = clip(L.poly, l, -sgn);
+      if (f.length > 2 && area(f) > 0.01) flap.push({ poly: f.map((p) => reflect(l, p)), back: !L.back, map: (p) => L.map(reflect(l, p)) });
+    }
+    if (!keep.length || !flap.length) return null;
+    if (flap.some((L) => L.poly.some((p) => p[0] < -0.01 || p[0] > 8.01 || p[1] < -0.01 || p[1] > 8.01))) return null;
+    const cover = (ls, p) => ls.some((L) => inside(L.poly, p));
+    const fine = FINE.filter((p) => cover(flap, p));
+    if (!fine.length || fine.some((p) => !cover(keep, p))) return null;
+    return keep.concat(flap.reverse());
+  }
+
+  const X = (p) => n1(10 + p[0] * 13.75); const Y = (p) => n1(10 + p[1] * 13.75);
+  function paperSvg(layers, holes, dashed) {
+    let o = '<svg viewBox="0 0 130 130" role="img" aria-label="Paper">';
+    if (dashed) o += '<rect x="10" y="10" width="110" height="110" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"/>';
+    for (const L of layers) o += `<polygon points="${L.poly.map((p) => `${X(p)},${Y(p)}`).join(' ')}" fill="${L.back ? '#c4d8ef' : '#ffffff'}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    for (const h of holes) o += `<circle cx="${X(h)}" cy="${Y(h)}" r="5" fill="${INK}"/>`;
+    return o + '</svg>';
+  }
+  const flat = () => [{ poly: [[0, 0], [8, 0], [8, 8], [0, 8]], back: false, map: (p) => p }];
+
+  // Fold kinds: H = half, Q = quarter strip, D = diagonal half, C = corner, E = any diagonal, A = any.
+  const FOLDSPEC = [
+    { f: ['H'], p: 1, min: 2 }, { f: ['H'], p: 2, min: 3 }, { f: ['D'], p: 1, min: 2 }, { f: ['C'], p: 2, min: 3 }, { f: ['H', 'H'], p: 1, min: 4 },
+    { f: ['H', 'Q'], p: 1, min: 3 }, { f: ['H', 'E'], p: 1, min: 4 }, { f: ['D', 'D'], p: 1, min: 4 }, { f: ['H', 'H'], p: 2, min: 6 },
+    { f: ['D', 'A'], p: 2, min: 5 }, { f: ['H', 'H', 'A'], p: 1, min: 6 }, { f: ['A', 'D', 'A'], p: 2, min: 6 },
+  ];
+  // Choose four wrong patterns so that the options alone do not show the answer.
+  // The key is the most central pattern, or the most symmetric one, only as often as chance.
+  const POINT = (h) => 1 << (((h[0] - 1) / 2) * 4 + (h[1] - 1) / 2);
+  const FLIPS = [(x, y) => [8 - x, y], (x, y) => [x, 8 - y], (x, y) => [y, x], (x, y) => [8 - y, 8 - x], (x, y) => [8 - x, 8 - y]];
+  function pickWrong(R, right, pool, punch) {
+    const item = (hs) => {
+      const m = hs.reduce((a, h) => a | POINT(h), 0);
+      return { hs, m, n: hs.length, sym: FLIPS.filter((f) => hs.every((h) => m & POINT(f(h[0], h[1])))).length, top: punch.every((h) => m & POINT(h)) };
+    };
+    const key = item(right); const all = pool.map(item); if (all.length < 4) return null;
+    // Chance that a person who takes the highest score takes the key.
+    const luck = (v) => { const t = Math.max(...v); const k = v.filter((x) => x > t - 1e-9).length; return v[0] > t - 1e-9 ? (k === v.length ? -1 : 1 / k) : 0; };
+    const goal = [0, 0, 0].map(() => (R() < 0.2 ? 1 : 0)); let best = null; let low = 1e9;
+    for (let t = 0; t < 300 && low > 0; t++) {
+      const ids = new Set(); while (ids.size < 4) ids.add(R.int(0, all.length - 1));
+      const w = [...ids].map((i) => all[i]);
+      if (w.filter((q) => q.n !== key.n).length > 1 || w.filter((q) => !q.top).length > 1) continue;
+      const set = [key].concat(w);
+      const near = set.map((a) => set.reduce((s, b) => s + (2 * bits(a.m & b.m)) / (a.n + b.n), 0));
+      const vote = set.map((a) => a.hs.reduce((s, h) => s + set.filter((b) => b.m & POINT(h)).length, 0) / a.n);
+      const cost = [near, set.map((a) => a.sym), vote].reduce((s, v, i) => { const c = luck(v); return s + (c < 0 ? 0 : Math.abs(c - goal[i])); }, 0);
+      if (cost < low) { low = cost; best = w; }
+    }
+    return best && best.map((q) => q.hs);
+  }
+  function genFolding(R, slot) {
+    const sp = FOLDSPEC[slot];
+    const keyOf = (hs) => hs.map((h) => h.map((v) => Math.round(v)).join()).sort().join(' ');
+    for (;;) {
+      let L = flat(); const steps = [paperSvg(L, [], false)]; const used = []; const made = []; let ok = true;
+      for (const kind of sp.f) {
+        const area0 = CENT.filter((p) => L.some((q) => inside(q.poly, p))).length;
+        const cand = []; const seen = FINE.filter((p) => L.some((q) => inside(q.poly, p)));
+        for (const l of LINES) for (const s of [1, -1]) {
+          if (kind === 'H' && !(l.k === 'v' || l.k === 'h')) continue;
+          if (kind === 'Q' && !(l.k === 'v' || l.k === 'h')) continue;
+          if (kind === 'C' && l.k !== 'c') continue;
+          if (kind === 'D' && !(l.k === 'd' || (l.k === 'c' && used.length))) continue;
+          if (kind === 'E' && l.k !== 'd' && l.k !== 'c') continue;
+          const after = seen.filter((p) => s * side(l, p) > 0).length / seen.length;
+          if (after === 0 || after === 1) continue;
+          if ((kind === 'H' || kind === 'D') && Math.abs(after - 0.5) > 0.04) continue;
+          if (kind === 'Q' && after < 0.6) continue;
+          const N = fold(L, l, s); if (N) cand.push({ N, l });
+        }
+        if (!cand.length || !area0) { ok = false; break; }
+        const go = R.pick(cand); made.push({ before: L, l: go.l }); L = go.N; used.push(kind); steps.push(paperSvg(L, [], true));
+      }
+      if (!ok) continue;
+      const depth = (p) => L.filter((q) => inside(q.poly, p)).length;
+      const edge = (p) => L.some((q) => { const m = q.poly; return m.some((a, i) => { const b = m[(i + 1) % m.length]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); const t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / (len * len); return t >= 0 && t <= 1 && Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / len < 0.5; }); });
+      const spots = R.shuffle(CENT.filter((p) => depth(p) > 0 && !edge(p)));
+      if (spots.length < sp.p) continue;
+      const punch = spots.sort((a, b) => depth(b) - depth(a) + (R() - 0.5) * 0.5).slice(0, sp.p);
+      const open = (layers) => punch.flatMap((p) => layers.filter((q) => inside(q.poly, p)).map((q) => q.map(p).map(Math.round)));
+      const right = open(L); if (right.length < sp.min || right.length > 12 || depth(punch[0]) < 2) continue;
+      const rk = keyOf(right); if (new Set(rk.split(' ')).size !== right.length) continue;
+      // Wrong answers copy common errors. alt gives a wrong fold line for a step, or null to miss a step.
+      const unfold = (alt) => {
+        let hs = punch;
+        for (let i = made.length - 1; i >= 0; i--) {
+          const { before, l } = made[i]; const use = i in alt ? alt[i] : l;
+          hs = hs.concat(hs.filter((h) => use && before.some((q) => inside(q.poly, reflect(l, h)))).map((h) => reflect(use, h).map(Math.round)));
+        }
+        return hs;
+      };
+      const pool = []; const has = new Set([rk]);
+      const add = (hs) => {
+        const u = [...new Set(hs.map(String))].map((q) => q.split(',').map(Number)); const k = keyOf(u);
+        if (Math.abs(u.length - right.length) > (right.length > 4 ? 2 : 1) || u.length < 2 || has.has(k) || !u.every((h) => h[0] > 0 && h[0] < 8 && h[1] > 0 && h[1] < 8)) return;
+        has.add(k); pool.push(u);
+      };
+      made.forEach((m, i) => { for (const l of LINES) add(unfold({ [i]: l })); add(unfold({ [i]: null })); });
+      if (made.length > 1) for (let t = 0; t < 12; t++) { const i = R.int(0, made.length - 2); add(unfold({ [i]: R.pick(LINES), [i + 1]: R.pick(LINES) })); }
+      add(right.map(([x, y]) => [8 - x, y])); add(right.map(([x, y]) => [x, 8 - y])); add(right.map(([x, y]) => [y, x])); add(right.map(([x, y]) => [8 - y, 8 - x]));
+      // Symmetric patterns stop a person from choosing the only symmetric option.
+      const orbit = (hs, fs) => {
+        const o = hs.map((h) => h.slice()); const got = new Set(o.map(String));
+        for (let i = 0; i < o.length; i++) for (const f of fs) { const q = f(o[i][0], o[i][1]); if (!got.has(String(q))) { got.add(String(q)); o.push(q); } }
+        return o;
+      };
+      const [fv, fh, fd, fe] = FLIPS; const quarter = (x, y) => [8 - y, x];
+      const near = CENT.filter((c) => punch.every((h) => h.join() !== c.join()));
+      for (const g of [[fv, fh], [fd, fe], [quarter], [fv], [fh], [fd], [fe]]) {
+        add(orbit(punch, g)); add(orbit([punch[0]], g));
+        for (let t = 0; t < 2; t++) { add(orbit([R.pick(near)].concat(punch.slice(1)), g)); if (right.length > 4) add(orbit([punch[0], R.pick(near)], g)); }
+      }
+      const from = pool.concat([right, right, right]);
+      for (let t = 0; t < 12; t++) {
+        const m = R.pick(from).map((h) => h.slice()); const i = R.int(0, m.length - 1);
+        if (punch.some((q) => q.join() === m[i].join())) continue;
+        m[i][R.int(0, 1)] += R.pick([-2, 2]); if (new Set(m.map(String)).size === m.length) add(m);
+      }
+      const wrong = pickWrong(R, right, pool, punch); if (!wrong) continue;
+      const opts = R.shuffle([right].concat(wrong));
+      steps.push(paperSvg(L, punch, true));
+      return { type: 'folding', steps, holes: opts, options: opts.map((h) => paperSvg(flat(), h, false)), answer: opts.indexOf(right), folds: sp.f.length };
+    }
+  }
+
+  // ---------- memory and speed ----------
+  function genDigits(R, len) {
+    const o = []; let tries = 0; let starts = 0;
+    while (o.length < len) {
+      // The last free digit can break the run rule. Then start the list again.
+      if (++tries > 200) { tries = 0; starts++; o.length = 0; }
+      const d = R.int(1, 9); const k = o.length;
+      if (k && (d === o[k - 1])) continue;
+      if (starts < 20 && k > 1 && d - o[k - 1] === o[k - 1] - o[k - 2] && Math.abs(d - o[k - 1]) === 1) continue;
+      if (len <= 9 && o.includes(d)) continue;
+      o.push(d);
+    }
+    return o;
+  }
+  const G = ['M4 20 L12 4 L20 20', 'M4 4 H20 V20', 'M12 4 V20 M4 12 H20', 'M4 12 A8 8 0 0 1 20 12', 'M4 4 L20 20 M4 20 H20', 'M5 5 H19 V19 H5 Z M5 5 L19 19', 'M12 4 L20 12 L12 20 L4 12 Z', 'M4 6 H20 M4 18 H20 M12 6 V18', 'M4 4 L12 12 L20 4 M12 12 V20'];
+  const glyph = (i) => `<svg viewBox="0 0 24 24" role="img" aria-label="Symbol ${i + 1}"><path d="${G[i]}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function arrowsSvg(odd, dirs, colors) {
+    let o = '<svg viewBox="0 0 330 100" role="img" aria-label="Three arrows">';
+    for (let i = 0; i < 3; i++) {
+      const c = i === odd ? colors[1] : colors[0]; const x = 55 + i * 110;
+      o += `<g transform="translate(${x} 50) scale(${dirs[i]} 1)"><polygon points="-40,-11 4,-11 4,-28 40,0 4,28 4,11 -40,11" fill="${c}"/></g>`;
+    }
+    return o + '</svg>';
+  }
+
+  const GEN = { matrix: genMatrix, series: genSeries, rotation: genRotation, folding: genFolding };
+  // Every generator loop draws random numbers. A limit on the draws ends every loop.
+  // After the limit, a new derived seed starts again. After 6 seeds, the nearest slot supplies the item.
+  const DRAWS = 20000; const STOP = {}; const log = { draws: 0, retries: 0, fallbacks: 0 };
+  function limited(seed) {
+    const base = rng(seed); let left = DRAWS;
+    const f = () => { if (!left--) throw STOP; log.draws++; return base(); };
+    f.int = (lo, hi) => lo + Math.floor(f() * (hi - lo + 1));
+    f.pick = (arr) => arr[Math.floor(f() * arr.length)];
+    f.shuffle = (arr) => {
+      const x = arr.slice();
+      for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }
+      return x;
+    };
+    return f;
+  }
+  function gen(t, seed, slot) {
+    const near = SLOTS[t].map((_, i) => i).sort((a, b) => Math.abs(a - slot) - Math.abs(b - slot) || a - b);
+    for (const s of near) {
+      if (s !== slot) log.fallbacks++;
+      for (let k = 0; k < 6; k++) {
+        try { return GEN[t](limited(`${seed}|${t}|${slot}${k || s !== slot ? `|${s}|${k}` : ''}`), s); } catch (e) { if (e !== STOP) throw e; log.retries++; }
+      }
+    }
+    throw new Error(`No item for ${t} slot ${slot}`);
+  }
+  const Engine = { rng, SLOTS, gen, log, genDigits, glyph, arrowsSvg, canon, mirror, minVisible, MASKOPS, paperSvg };
+  root.Engine = Engine;
+  if (typeof module !== 'undefined') module.exports = Engine;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// Verbal items. This file holds the answers. The first option is always the correct one.
+// Each slot has one item for form A and one for form B. The app shuffles the options.
+(function (root) {
+  'use strict';
+  const vocab = [
+    [-2.54, ['respond', 'answer', 'leave', 'listen', 'borrow', 'wait'], ['hostile', 'unfriendly', 'welcoming', 'temporary', 'permanent', 'crowded']],
+    [-2.35, ['rapid', 'quick', 'heavy', 'smooth', 'loud', 'early'], ['fragile', 'easily broken', 'very light', 'expensive', 'transparent', 'sweet-smelling']],
+    [-1.9, ['reluctant', 'unwilling', 'eager', 'relaxed', 'tense', 'related'], ['assist', 'help', 'follow', 'refuse', 'arrive', 'leave']],
+    [-1.69, ['conceal', 'hide', 'reveal', 'agree', 'disagree', 'cancel'], ['spacious', 'having plenty of room', 'having plenty of money', 'having no windows', 'far from the town', 'neat and clean']],
+    [-1.4, ['tedious', 'boring', 'exciting', 'tidy', 'messy', 'tiny'], ['inevitable', 'unavoidable', 'unbelievable', 'invisible', 'unlikely', 'unwanted']],
+    [-1.16, ['timid', 'shy', 'bold', 'rude', 'polite', 'sleepy'], ['futile', 'useless', 'productive', 'ancient', 'modern', 'violent']],
+    [-0.86, ['lucrative', 'profitable', 'wasteful', 'legal', 'illegal', 'lucky'], ['concise', 'brief', 'lengthy', 'certain', 'uncertain', 'secret']],
+    [-0.62, ['meticulous', 'very careful', 'very small', 'very strange', 'very noisy', 'very healthy'], ['benevolent', 'kind', 'cruel', 'wealthy', 'poor', 'elected']],
+    [-0.36, ['frivolous', 'not serious', 'very hungry', 'easily broken', 'not finished', 'very strict'], ['inadvertent', 'not intended', 'not advertised', 'not allowed', 'not finished', 'not polite']],
+    [-0.07, ['adept', 'skilled', 'famous', 'unknown', 'greedy', 'flexible'], ['gregarious', 'sociable', 'greedy', 'solitary', 'generous', 'serious']],
+    [0.21, ['capricious', 'unpredictable', 'spacious', 'steady', 'cramped', 'captivating'], ['mitigate', 'make less severe', 'make more severe', 'argue in support of', 'argue against', 'move abroad']],
+    [0.5, ['irksome', 'annoying', 'pleasing', 'sickly', 'healthy', 'sleepy'], ['impudent', 'rude', 'polite', 'weak', 'strong', 'unwise']],
+    [0.87, ['surreptitious', 'done in secret', 'done in public', 'done by accident', 'done on purpose', 'done again'], ['magnanimous', 'generous and forgiving', 'mean and petty', 'large and heavy', 'small and light', 'brave and strong']],
+    [1.11, ['prosaic', 'ordinary', 'imaginative', 'thankful', 'ungrateful', 'hopeful'], ['acrimonious', 'bitter and angry', 'calm and friendly', 'rich and greedy', 'poor and generous', 'brief and simple']],
+    [1.36, ['ephemeral', 'short-lived', 'everlasting', 'feminine', 'masculine', 'feverish'], ['obsequious', 'too eager to please', 'hard to understand', 'easy to understand', 'disobedient', 'out of date']],
+    [1.7, ['laconic', 'using few words', 'lazy', 'long-winded', 'hard-working', 'given to irony'], ['recalcitrant', 'resisting control', 'hardened by heat', 'obedient', 'softened by water', 'forgetful']],
+    [1.96, ['inveterate', 'fixed by long habit', 'newly acquired', 'retired from service', 'still in service', 'without a backbone'], ['lugubrious', 'mournful', 'cheerful', 'oily', 'energetic', 'sluggish']],
+    [2.26, ['insouciant', 'carefree', 'impolite', 'anxious', 'polite', 'unsociable'], ['tendentious', 'promoting one side', 'tending to forget', 'impartial', 'loose', 'tight']],
+    [2.42, ['pusillanimous', 'cowardly', 'bold', 'full of life', 'small in size', 'large in size'], ['penurious', 'very poor', 'very rich', 'full of regret', 'free of regret', 'locked away']],
+    [2.74, ['ineluctable', 'impossible to avoid', 'impossible to elect', 'easy to escape', 'easy to choose', 'hard to explain'], ['exiguous', 'very small', 'very large', 'very exact', 'very vague', 'very urgent']],
+  ];
+  // Each entry: A, B, C, correct D, then four wrong options.
+  const analogy = [
+    [-2.6, ['bird', 'nest', 'bee', 'hive', 'honey', 'flower', 'sting', 'wing'], ['glove', 'hand', 'sock', 'foot', 'shoe', 'wool', 'pair', 'finger']],
+    [-2.25, ['hot', 'cold', 'tall', 'short', 'high', 'big', 'thin', 'long'], ['day', 'week', 'month', 'year', 'hour', 'moon', 'January', 'date']],
+    [-1.9, ['teacher', 'school', 'judge', 'court', 'law', 'robe', 'prison', 'crime'], ['page', 'book', 'brick', 'wall', 'clay', 'oven', 'hammer', 'builder']],
+    [-1.39, ['author', 'novel', 'composer', 'symphony', 'violin', 'concert', 'audience', 'orchestra'], ['ship', 'fleet', 'wolf', 'pack', 'cub', 'den', 'forest', 'howl']],
+    [-1.01, ['drought', 'water', 'famine', 'food', 'hunger', 'disease', 'rain', 'poverty'], ['caterpillar', 'butterfly', 'tadpole', 'frog', 'pond', 'fish', 'egg', 'snail']],
+    [-0.74, ['rust', 'iron', 'rot', 'wood', 'smell', 'soil', 'fungus', 'damp'], ['thermometer', 'temperature', 'barometer', 'pressure', 'weather', 'mercury', 'wind', 'forecast']],
+    [-0.47, ['prologue', 'play', 'overture', 'opera', 'singer', 'finale', 'conductor', 'melody'], ['map', 'territory', 'blueprint', 'building', 'architect', 'paper', 'ink', 'ruler']],
+    [-0.03, ['hypothesis', 'experiment', 'accusation', 'trial', 'crime', 'judge', 'guilt', 'lawyer'], ['antidote', 'poison', 'compromise', 'dispute', 'agreement', 'promise', 'weakness', 'meeting']],
+    [0.24, ['thrifty', 'stingy', 'confident', 'arrogant', 'shy', 'calm', 'capable', 'modest'], ['brave', 'reckless', 'trusting', 'gullible', 'loyal', 'honest', 'suspicious', 'faithful']],
+    [0.72, ['botany', 'plants', 'entomology', 'insects', 'fossils', 'words', 'diseases', 'customs'], ['hour', 'time', 'knot', 'speed', 'rope', 'distance', 'ocean', 'sail']],
+    [1.14, ['dazzling', 'light', 'raucous', 'noise', 'smell', 'heat', 'speed', 'taste'], ['lazy', 'effort', 'craven', 'courage', 'fear', 'comfort', 'desire', 'appetite']],
+    [1.36, ['library', 'books', 'arboretum', 'trees', 'birds', 'fish', 'paintings', 'coins'], ['stench', 'smell', 'cacophony', 'sound', 'taste', 'sight', 'shape', 'touch']],
+    [1.65, ['taciturn', 'speech', 'indolent', 'effort', 'pain', 'wealth', 'kindness', 'sorrow'], ['repair', 'mend', 'extol', 'praise', 'punish', 'banish', 'doubt', 'pity']],
+    [2.07, ['patricide', 'father', 'regicide', 'king', 'rival', 'brother', 'nation', 'child'], ['mendacious', 'truthfulness', 'parsimonious', 'generosity', 'money', 'thrift', 'wealth', 'poverty']],
+    [2.4, ['dirge', 'grief', 'paean', 'triumph', 'pain', 'sleep', 'childhood', 'regret'], ['soporific', 'sleep', 'emetic', 'vomiting', 'emotion', 'thirst', 'energy', 'laughter']],
+    [2.78, ['numismatist', 'coins', 'philatelist', 'stamps', 'books', 'charity', 'maps', 'leaves'], ['deontology', 'duty', 'axiology', 'value', 'motion', 'logic', 'geometry', 'power']],
+  ];
+  const Bank = {
+    vocab, analogy,
+    slots: { vocab: vocab.map((x) => x[0]), analogy: analogy.map((x) => x[0]) },
+    get(kind, form, slot, R) {
+      const e = (kind === 'vocab' ? vocab : analogy)[slot][form === 'B' ? 2 : 1];
+      const n = kind === 'vocab' ? 1 : 3;
+      const opts = R.shuffle(e.slice(n));
+      return { type: kind, prompt: e.slice(0, n), options: opts, answer: opts.indexOf(e[n]) };
+    },
+  };
+  root.Bank = Bank;
+  if (typeof module !== 'undefined') module.exports = Bank;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// tools/make-norms.js wrote this file. Do not edit it by hand. Change the tool and run it again.
+//
+// No human norm sample exists for this test, so read each score as an estimate.
+// anchored: true means published results of online volunteers, moved to ages 20 to 30
+// and to the general public. The tool lists the sources.
+// anchored: false means a simulated population. The item difficulties come from
+// published pass rates of similar items, or from judgment for the word tests.
+// The links between subtests use WAIS-IV loadings from Canivez and Watkins 2010.
+// sumSd is the SD of the sum of z. rel is the reliability. normErr is the assumed
+// uncertainty of the norms, in IQ points.
+(function (root) {
+  'use strict';
+  const tests = {
+    vocab: {rel: 0.719, anchored: false, age: 'vocab', max: 20, z: [-3, -2.98, -2.96, -2.627, -2.247, -1.893, -1.56, -1.24, -0.93, -0.627, -0.328, -0.03, 0.267, 0.565, 0.864, 1.167, 1.476, 1.802, 2.158, 2.571, 3]},
+    analogy: {rel: 0.666, anchored: false, age: 'analogy', max: 16, z: [-3, -2.98, -2.764, -2.311, -1.896, -1.509, -1.143, -0.791, -0.442, -0.086, 0.281, 0.665, 1.069, 1.494, 1.952, 2.463, 3]},
+    matrix: {rel: 0.781, anchored: false, age: 'fluid', max: 18, z: [-3, -2.69, -2.23, -1.845, -1.507, -1.202, -0.918, -0.647, -0.383, -0.123, 0.137, 0.398, 0.661, 0.929, 1.209, 1.51, 1.849, 2.26, 2.822]},
+    series: {rel: 0.819, anchored: false, age: 'fluid', max: 15, z: [-2.922, -2.319, -1.859, -1.476, -1.142, -0.84, -0.555, -0.275, 0.008, 0.297, 0.593, 0.901, 1.232, 1.61, 2.076, 2.708]},
+    rotation: {rel: 0.628, anchored: false, age: 'fluid', max: 10, z: [-2.882, -2.182, -1.613, -1.107, -0.632, -0.172, 0.276, 0.723, 1.187, 1.705, 2.369]},
+    folding: {rel: 0.653, anchored: false, age: 'fluid', max: 12, z: [-3, -2.538, -2.001, -1.529, -1.095, -0.686, -0.291, 0.098, 0.492, 0.901, 1.342, 1.848, 2.505]},
+    digitsF: {rel: 0.72, anchored: true, age: 'memory', mean: 6.15, sd: 1.55},
+    digitsB: {rel: 0.67, anchored: true, age: 'memory', mean: 5.05, sd: 1.55},
+    symbol: {rel: 0.89, anchored: true, age: 'symbol', mean: 51.7, sd: 10.9},
+    choice: {rel: 0.79, anchored: true, age: 'choice', log: true, mean: 6.79, sd: 0.265},
+  };
+  const composites = {
+    VCI: {tests: ['vocab', 'analogy'], sumSd: 1.8301, rel: 0.8163, normErr: 4.96},
+    FRI: {tests: ['matrix', 'series'], sumSd: 1.7566, rel: 0.8703, normErr: 4.62},
+    VSI: {tests: ['rotation', 'folding'], sumSd: 1.7919, rel: 0.7764, normErr: 5.65},
+    WMI: {tests: ['digitsF', 'digitsB'], sumSd: 1.779, rel: 0.8078, normErr: 3.1},
+    PSI: {tests: ['symbol', 'choice'], sumSd: 1.7626, rel: 0.8977, normErr: 4.58},
+    FSIQ: {tests: ['vocab', 'analogy', 'matrix', 'series', 'rotation', 'folding', 'digitsF', 'digitsB', 'symbol', 'choice'], sumSd: 6.9242, rel: 0.9446, normErr: 3.55},
+    NVIQ: {tests: ['matrix', 'series', 'rotation', 'folding', 'digitsF', 'digitsB', 'symbol', 'choice'], sumSd: 5.6101, rel: 0.9352, normErr: 3.46},
+  };
+  // The item difficulties that these norms use. The validation test compares them with the items.
+  const slots = {
+    vocab: [-2.54, -2.35, -1.9, -1.69, -1.4, -1.16, -0.86, -0.62, -0.36, -0.07, 0.21, 0.5, 0.87, 1.11, 1.36, 1.7, 1.96, 2.26, 2.42, 2.74],
+    analogy: [-2.6, -2.25, -1.9, -1.39, -1.01, -0.74, -0.47, -0.03, 0.24, 0.72, 1.14, 1.36, 1.65, 2.07, 2.4, 2.78],
+    matrix: [-2.1, -1.8, -1.65, -1.25, -1.1, -0.6, -0.5, -0.4, -0.2, 0.5, 0.55, 0.65, 1, 1.1, 1.15, 1.4, 1.7, 2.05],
+    series: [-2.5, -2.2, -1.7, -0.9, -0.8, -0.7, -0.6, -0.5, -0.1, 0.5, 0.6, 1, 1.3, 1.6, 2.4],
+    rotation: [-1.6, -1.3, -0.7, -0.2, 0.4, 0.5, 0.9, 1.2, 1.4, 1.7],
+    folding: [-1.9, -1.4, -1.1, -0.6, -0.3, 0.2, 0.5, 0.7, 0.9, 1.2, 1.5, 2.1],
+  };
+
+  // Normal curve: share of people below z.
+  function cdf(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const p = 0.3989422804 * Math.exp(-z * z / 2) * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - p : p;
+  }
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const pct = (z) => clamp(Math.round(1000 * cdf(z)) / 10, 0.1, 99.9);
+
+  // Age correction, added to z. Age 25 is the base. Other ages lie on lines between the points.
+  // Fluid and spatial tests share one curve. The error is about 0.15 up to age 60, and more after.
+  const AGES = [16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90];
+  const SHIFT = {
+    fluid: [0.08, 0, 0, 0.10, 0.18, 0.27, 0.39, 0.47, 0.58, 0.73, 0.87, 1.06, 1.25, 1.43, 1.68, 1.85],
+    memory: [0.05, 0, 0, 0, 0.05, 0.10, 0.15, 0.20, 0.23, 0.28, 0.40, 0.58, 0.78, 0.95, 1.10, 1.20],
+    symbol: [0.05, -0.10, 0, 0.10, 0.20, 0.40, 0.55, 0.68, 0.88, 1.08, 1.33, 1.60, 1.85, 2.05, 2.30, 2.50],
+    choice: [-0.15, -0.12, 0, 0.12, 0.24, 0.36, 0.47, 0.58, 0.69, 0.80, 0.90, 1.00, 1.20, 1.40, 1.60, 1.80],
+    vocab: [0.30, 0.10, 0, -0.10, -0.20, -0.30, -0.40, -0.50, -0.58, -0.65, -0.65, -0.60, -0.50, -0.40, -0.30, -0.20],
+    analogy: [0.20, 0.05, 0, -0.02, -0.03, -0.05, -0.08, -0.10, -0.08, -0.05, 0.05, 0.15, 0.30, 0.45, 0.58, 0.70],
+  };
+  function ageShift(kind, age) {
+    const a = clamp(Number.isFinite(age) ? age : 25, 16, 90);
+    let i = 1;
+    while (AGES[i] < a) i++;
+    const w = (a - AGES[i - 1]) / (AGES[i] - AGES[i - 1]);
+    return SHIFT[kind][i - 1] * (1 - w) + SHIFT[kind][i] * w;
+  }
+
+  // z for age 25. The limit of -3..3 comes after the age correction. Returns null when there is no valid raw score.
+  function rawToZ(id, raw) {
+    const t = tests[id];
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) return null;
+    if (!t.anchored) return t.z[clamp(Math.round(raw), 0, t.max)];
+    if (t.log) return raw > 0 ? (t.mean - Math.log(raw)) / t.sd : null;
+    return (raw - t.mean) / t.sd;
+  }
+
+  // raw is { id: number or null }. The z in the result includes the age correction.
+  function score(raw, age) {
+    const out = { tests: {}, composites: {} };
+    for (const id of Object.keys(tests)) {
+      const base = rawToZ(id, raw[id]);
+      if (base === null) { out.tests[id] = null; continue; }
+      const z = clamp(base + ageShift(tests[id].age, age), -3, 3);
+      out.tests[id] = { raw: raw[id], z, scaled: clamp(Math.round(10 + 3 * z), 1, 19), pct: pct(z) };
+    }
+    for (const id of Object.keys(composites)) {
+      const c = composites[id];
+      if (c.tests.some((t) => !out.tests[t])) { out.composites[id] = null; continue; }
+      const x = clamp(100 + 15 * c.tests.reduce((s, t) => s + out.tests[t].z, 0) / c.sumSd, 45, 155);
+      // Estimated true score: pull the score toward 100, then use the standard error of estimate.
+      const mid = 100 + c.rel * (x - 100);
+      const see = 15 * Math.sqrt(c.rel * (1 - c.rel));
+      const half = 1.96 * see;
+      const halfAll = 1.96 * Math.hypot(see, c.normErr);
+      const edge = (v) => clamp(Math.round(v), 40, 160);
+      const s = Math.round(x);
+      out.composites[id] = { score: s, pct: pct((s - 100) / 15), lo: edge(mid - half), hi: edge(mid + half), loAll: edge(mid - halfAll), hiAll: edge(mid + halfAll) };
+    }
+    return out;
+  }
+
+  function label(s) {
+    if (s < 70) return 'Extremely low';
+    if (s < 80) return 'Very low';
+    if (s < 90) return 'Low average';
+    if (s < 110) return 'Average';
+    if (s < 120) return 'High average';
+    if (s < 130) return 'Very high';
+    return 'Extremely high';
+  }
+
+  const Norms = { tests, composites, slots, score, label, ageShift };
+  root.Norms = Norms;
+  if (typeof module !== 'undefined') module.exports = Norms;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// Screens, timing, saving and the report.
+(function () {
+  'use strict';
+  const { Engine: E, Bank: B, Norms: N } = window;
+  const $ = (id) => document.getElementById(id);
+  const app = $('app');
+  const SAVE = 'ten-part-test-state';
+  const HIST = 'ten-part-test-history';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* Storage can be off. The test still runs. */ } };
+
+  const TESTS = {
+    matrix: { name: 'Matrix Reasoning', idx: 'FRI', limit: 90, mins: 14, ask: 'Which option completes the pattern?', how: ['Each grid follows one or more rules. The rules work across each row.', 'Find the option that belongs in the empty cell.', 'You have 90 seconds for each question.'], practice: [4, 9], why: 'Compare the cells in each row. Each row follows the same rule.' },
+    vocab: { name: 'Vocabulary', idx: 'VCI', limit: 25, mins: 4, ask: 'Which option is closest in meaning?', how: ['Choose the option that is closest in meaning to the word.', 'The words become rare near the end. Most people do not know them all.', 'You have 25 seconds for each word.'] },
+    digitsF: { name: 'Digits Forward', idx: 'WMI', mins: 4, how: ['You will see digits, one at a time.', 'Then type the digits in the same order.', 'The lists become longer until you miss two of the same length.', 'Do not write the digits down. Do not say them aloud.'] },
+    rotation: { name: 'Figure Rotation', idx: 'VSI', limit: 75, mins: 7, ask: 'Which option is the same figure, turned to a new position?', how: ['You will see a figure made of cubes.', 'One option shows the same figure from a turned position. The other options are different figures.', 'A mirror image is a different figure.', 'You have 75 seconds for each question.'], practice: [0, 2], why: 'Follow the figure from one end to the other. Count the cubes in each straight part.' },
+    symbol: { name: 'Symbol Matching', idx: 'PSI', mins: 3, how: ['Nine symbols belong to the numbers 1, 2 and 3. The key stays on the screen.', 'One symbol appears at a time. Press its number.', 'Work as fast as you can without mistakes. You have 90 seconds.', 'Use the number keys on a keyboard if you have one.'] },
+    series: { name: 'Number Series', idx: 'FRI', limit: 90, mins: 10, ask: 'Which number comes next?', how: ['Each list of numbers follows a rule.', 'Type the next number in the list.', 'Do not use a calculator or paper.', 'You have 90 seconds for each question.'], practice: [0, 4], why: 'Look at the change from each number to the next.' },
+    analogy: { name: 'Word Relations', idx: 'VCI', limit: 45, mins: 5, ask: 'Which word completes the second pair in the same way as the first pair?', how: ['The first two words have a relation.', 'Choose the word that gives the second pair the same relation.', 'You have 45 seconds for each question.'] },
+    digitsB: { name: 'Digits Backward', idx: 'WMI', mins: 4, how: ['You will see digits, one at a time.', 'Then type the digits in the opposite order. Start with the last digit.', 'For 5 2 8, type 8 2 5.', 'Do not write the digits down. Do not say them aloud.'] },
+    folding: { name: 'Paper Folding', idx: 'VSI', limit: 75, mins: 7, ask: 'What does the paper look like when it is unfolded again?', how: ['A square paper is folded. Then holes are punched through all the layers at that place.', 'Blue shows the back of the paper. The dashed line shows the original edge.', 'Choose the picture of the paper after it is unfolded.', 'You have 75 seconds for each question.'], practice: [0, 4], why: 'Undo the folds one at a time, last fold first. Each layer under the punch gets its own hole.' },
+    choice: { name: 'Choice Speed', idx: 'PSI', mins: 2, how: ['You will see three arrows. One arrow has a different color.', 'Show the direction of that arrow. Press the left or right arrow key, or use the buttons.', 'Respond as fast as you can without mistakes. There are 30 rounds.'] },
+  };
+  const ORDER = ['matrix', 'vocab', 'digitsF', 'rotation', 'symbol', 'series', 'analogy', 'digitsB', 'folding', 'choice'];
+  const INDEX = {
+    VCI: ['Verbal Comprehension', 'word knowledge and verbal reasoning'],
+    FRI: ['Fluid Reasoning', 'finding rules in new problems'],
+    VSI: ['Visual Spatial', 'turning and folding shapes in the mind'],
+    WMI: ['Working Memory', 'holding and reordering information'],
+    PSI: ['Processing Speed', 'fast and accurate simple decisions'],
+  };
+  const slotsOf = (t) => (B.slots[t] || E.SLOTS[t]);
+  const PRACT = {
+    vocab: { type: 'vocab', prompt: ['large'], options: ['small', 'big', 'old', 'green', 'fast'], answer: 1 },
+    analogy: { type: 'analogy', prompt: ['kitten', 'cat', 'puppy'], options: ['bark', 'tail', 'dog', 'bone', 'pet'], answer: 2 },
+  };
+
+  let S = null; // The saved state of the current session.
+  let onKey = null;
+  let stops = [];
+  const later = (fn, ms) => { const id = setTimeout(fn, ms); stops.push(() => clearTimeout(id)); };
+  function screen(html, head) {
+    stops.forEach((f) => f()); stops = []; onKey = null;
+    app.innerHTML = html;
+    $('top').hidden = !head; $('bar').hidden = true;
+    if (head) { $('where').textContent = head[0]; $('count').textContent = head[1] || ''; }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('keydown', (e) => { if (onKey && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) onKey(e); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S && S.live) { S.blurs[S.live] = (S.blurs[S.live] || 0) + 1; save(); } });
+  const save = () => write(SAVE, S);
+  const on = (id, fn) => $(id).addEventListener('click', fn);
+
+  // ---------- home ----------
+  function home() {
+    S = null;
+    const old = read(SAVE, null); const hist = read(HIST, []);
+    const mins = ORDER.reduce((a, t) => a + TESTS[t].mins, 0);
+    screen(`
+      <h1>Ten-Part Reasoning Test</h1>
+      <p>This test measures five areas of reasoning with ten subtests. It gives a full scale IQ estimate, five index scores and a report.</p>
+      ${old && !old.done ? `<div class="note"><b>You have a test in progress.</b> You finished ${old.t} of 10 parts.<div class="row"><button class="go" id="resume">Continue the test</button></div></div>` : ''}
+      <div class="card">
+        <h2 style="margin-top:0">Before you start</h2>
+        <ul>
+          <li>Set aside about ${Math.round(mins / 5) * 5} minutes. You can rest between parts, but not during a part.</li>
+          <li>Use a computer with a keyboard. Choose a quiet room and turn off notifications.</li>
+          <li>Do not use paper, a calculator, a dictionary or help from other people.</li>
+          <li>Start when you are rested. Your first attempt is the most accurate one.</li>
+          <li>If you do not know an answer, make your best guess. A wrong answer costs nothing.</li>
+        </ul>
+        <form id="f">
+          <label class="f">Your age<input id="age" type="number" min="16" max="90" required inputmode="numeric"></label>
+          <fieldset><legend>Do you read English as well as your strongest language?</legend>
+            <label><input type="radio" name="en" value="yes" required> Yes</label><label><input type="radio" name="en" value="no"> No</label></fieldset>
+          <div class="row"><button class="go">Start ${old && !old.done ? 'a new test' : 'the test'}</button></div>
+        </form>
+      </div>
+      <h2>What the score means</h2>
+      <p>The structure follows the major paid tests: ten subtests, five indexes, a mean of 100 and a standard deviation of 15. Four subtests use published results from large online samples. The other six use a model, built from published results of similar questions. No group of people has taken these exact questions yet.</p>
+      <p>Treat the score as an estimate. Do not use it for a diagnosis, a school decision or a job decision. Those need a test from a licensed psychologist.</p>
+      ${hist.length ? `<h2>Earlier results</h2><div class="scroll"><table><tr><th>Date</th><th>Form</th><th class="r">Full scale</th><th class="r">Likely range</th></tr>${hist.map((h) => `<tr><td>${esc(h.date)}</td><td>${esc(h.form)}</td><td class="r">${esc(h.iq)}</td><td class="r">${esc(h.lo)} to ${esc(h.hi)}</td></tr>`).join('')}</table></div><p class="small mute">A second attempt is usually 3 to 5 points higher, because of practice.</p>` : ''}
+    `);
+    if (old && !old.done) on('resume', () => { S = old; S.live = null; step(); });
+    if (old && old.done) { const d = document.createElement('div'); d.className = 'row'; d.innerHTML = '<button id="last">Open the last report</button>'; app.append(d); on('last', () => { S = old; report(); }); }
+    $('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      S = { v: 1, seed: Math.random().toString(36).slice(2) + Date.now().toString(36), form: hist.length % 2 ? 'B' : 'A', age: +$('age').value, english: new FormData(e.target).get('en') === 'yes', t: 0, i: 0, tries: {}, resp: {}, raw: {}, blurs: {}, extra: {}, live: null, date: new Date().toISOString().slice(0, 10) };
+      save(); step();
+    });
+  }
+
+  // ---------- flow ----------
+  function step() {
+    if (S.t >= ORDER.length) { finish(); return; }
+    const t = ORDER[S.t]; const T = TESTS[t]; const again = S.i > 0;
+    S.live = null; save();
+    screen(`<p class="mute">Part ${S.t + 1} of 10</p><h1>${T.name}</h1><div class="card"><ul>${T.how.map((h) => `<li>${h}</li>`).join('')}</ul>
+      <p class="mute small">About ${T.mins} minutes. ${again ? `You continue at question ${S.i + 1}.` : 'Practice comes first and does not count.'}</p></div>
+      <div class="row"><button class="go" id="go">${again ? 'Continue' : 'Start the practice'}</button></div>
+      ${S.t ? '<p class="small mute" style="margin-top:20px">You can rest here. Your progress is saved on this computer.</p>' : ''}`, [T.name, '']);
+    $('go').focus();
+    on('go', () => {
+      if (T.limit) { if (again) ready(t, () => runItem(t)); else practice(t, 0); } else ({ digitsF: digits, digitsB: digits, symbol: symbols, choice: choices })[t](t, true);
+    });
+  }
+  function ready(t, fn) {
+    screen(`<h1>Ready?</h1><p>The questions now count. The ${TESTS[t].limit ? 'timer restarts for each question' : 'test starts at once'}.</p><div class="row"><button class="go" id="go">Start the questions</button></div>`, [TESTS[t].name, '']);
+    $('go').focus();
+    on('go', () => { S.live = t; save(); fn(); });
+  }
+  function endPart(t, raw) {
+    S.raw[t] = raw; S.t++; S.i = 0; S.live = null; save();
+    if (S.t >= ORDER.length) { finish(); return; }
+    screen(`<h1>Part ${S.t} of 10 is complete</h1><p>Take a short rest if you need one. The next part is ${TESTS[ORDER[S.t]].name}.</p><div class="row"><button class="go" id="go">Next part</button></div>`, [`${S.t} of 10 parts done`, '']);
+    $('go').focus(); on('go', step);
+  }
+
+  // ---------- questions with options or a typed number ----------
+  const makeItem = (t, slot) => (B.slots[t] ? B.get(t, S.form, slot, E.rng(`${S.seed}|${t}|${slot}`)) : E.gen(t, S.seed, slot));
+  function stemHtml(it) {
+    if (it.type === 'folding') return `<div class="stem steps">${it.steps.map((s, i) => `<figure>${s}${i === 0 ? 'Start' : i === it.steps.length - 1 ? 'Punch' : `Fold ${i}`}</figure>`).join('')}</div>`;
+    if (it.type === 'series') return `<div class="stem word">${it.shown.map((v) => String(v).replace('-', '\u2212')).join(', &nbsp;')}, &nbsp;?</div>`;
+    if (it.type === 'vocab') return `<div class="stem word">${esc(it.prompt[0])}</div>`;
+    if (it.type === 'analogy') return `<div class="stem word">${esc(it.prompt[0])} is to ${esc(it.prompt[1])}<br>as ${esc(it.prompt[2])} is to ?</div>`;
+    return `<div class="stem ${it.type}">${it.stem}</div>`;
+  }
+  function showItem(t, it, head, limit, done) {
+    const T = TESTS[t]; const typed = t === 'series'; const words = t === 'vocab' || t === 'analogy';
+    screen(`<p class="ask">${T.ask}</p>${stemHtml(it)}
+      ${typed ? '<input class="num" id="num" aria-label="Your answer" inputmode="text" autocomplete="off" maxlength="9">' : `<div class="opts ${t}">${it.options.map((o, i) => `<button data-i="${i}" aria-pressed="false" aria-label="Option ${i + 1}${words ? `: ${esc(o)}` : ''}"><span class="k">${i + 1}</span>${words ? esc(o) : o}</button>`).join('')}</div>`}
+      <div class="fb" id="fb" role="status"></div><div class="next"><button class="go" id="next" disabled>${limit ? 'Next' : 'Check'}</button></div>`, head);
+    let pick = null; let closed = false; const t0 = performance.now();
+    const value = () => { if (!typed) return pick; const v = $('num').value.trim().replace('\u2212', '-'); return /^-?\d+$/.test(v) ? +v : null; };
+    const end = (late) => { if (closed) return; closed = true; done(value(), Math.round(performance.now() - t0), !!late); };
+    const set = (i) => { if (closed) return; pick = i; app.querySelectorAll('.opts button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('next').disabled = false; };
+    if (typed) { $('num').focus(); $('num').addEventListener('input', () => { $('next').disabled = value() === null; }); }
+    app.querySelectorAll('.opts button').forEach((b) => b.addEventListener('click', () => set(+b.dataset.i)));
+    on('next', () => end());
+    onKey = (e) => {
+      if (e.key === 'Enter' && !closed && !$('next').disabled && e.target !== $('next')) { e.preventDefault(); end(); } else if (!typed && /^[1-8]$/.test(e.key) && +e.key <= it.options.length) set(+e.key - 1);
+    };
+    if (limit) {
+      $('bar').hidden = false; const fill = $('bar').firstElementChild; $('bar').className = '';
+      const tick = () => {
+        const left = 1 - (performance.now() - t0) / (limit * 1000);
+        fill.style.transform = `scaleX(${Math.max(0, left)})`; $('bar').className = left < 0.2 ? 'low' : '';
+        if (left <= 0) end(true);
+      };
+      tick(); const id = setInterval(tick, 200); stops.push(() => clearInterval(id));
+    }
+  }
+  function practice(t, k) {
+    const T = TESTS[t]; const list = T.practice || [0];
+    if (k >= list.length) { ready(t, () => runItem(t)); return; }
+    const it = PRACT[t] || E.gen(t, 'practice-4', list[k]);
+    showItem(t, it, [`${T.name}: practice`, `${k + 1} of ${list.length}`], 0, (v) => {
+      const ok = v === it.answer; const fb = $('fb');
+      fb.className = `fb ${ok ? 'ok' : 'no'}`;
+      fb.textContent = ok ? 'Correct.' : `The answer is ${t === 'series' ? it.answer : `option ${it.answer + 1}`}. ${T.why || ''}`;
+      if (t !== 'series') { const b = app.querySelectorAll('.opts button'); b[it.answer].classList.add('right'); if (!ok) b[v].classList.add('wrong'); } else $('num').disabled = true;
+      const n = $('next'); const m = n.cloneNode(); m.textContent = 'Continue'; m.disabled = false; n.replaceWith(m); m.focus(); m.addEventListener('click', () => practice(t, k + 1));
+    });
+  }
+  function runItem(t) {
+    const n = slotsOf(t).length;
+    if (S.i >= n) { endPart(t, S.resp[t].filter((r) => r.ok).length); return; }
+    const it = makeItem(t, S.i);
+    showItem(t, it, [TESTS[t].name, `${S.i + 1} of ${n}`], TESTS[t].limit, (v, ms, late) => {
+      (S.resp[t] = S.resp[t] || [])[S.i] = { a: v, ok: v === it.answer, ms, late }; S.i++; save(); runItem(t);
+    });
+  }
+
+  // ---------- digit span ----------
+  function digits(t, first) {
+    const back = t === 'digitsB'; const T = TESTS[t];
+    if (first) S.tries[t] = (S.tries[t] || 0) + 1;
+    save();
+    const R = E.rng(`${S.seed}|${t}|${S.tries[t]}`);
+    const ask = (len, head, done) => {
+      const seq = E.genDigits(R, len); const want = (back ? seq.slice().reverse() : seq).join('');
+      screen('<div class="big msg" id="d">Watch the digits.</div>', head);
+      seq.forEach((d, i) => { later(() => { $('d').className = 'big'; $('d').textContent = d; }, 1200 + i * 1000); later(() => { $('d').textContent = ''; }, 1200 + i * 1000 + 880); });
+      later(() => {
+        screen(`<div class="big msg">Type the digits ${back ? 'in the opposite order' : 'in the same order'}.</div><div class="typed" id="ty" role="status"></div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-d="${d}">${d}</button>`).join('')}<button id="del">Delete</button><span></span><button class="go" id="ok">Done</button></div>`, head);
+        let got = ''; const put = (s) => { got = s.slice(0, 12); $('ty').textContent = got; };
+        const fin = () => { if (got) done(got === want, want); };
+        app.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { put(got + b.dataset.d); b.blur(); }));
+        on('del', () => put(got.slice(0, -1))); on('ok', fin);
+        onKey = (e) => { if (/^\d$/.test(e.key)) put(got + e.key); else if (e.key === 'Backspace') put(got.slice(0, -1)); else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') fin(); };
+      }, 1200 + len * 1000);
+    };
+    const pract = (k) => ask(k ? 3 : 2, [`${T.name}: practice`, `${k + 1} of 2`], (ok, want) => {
+      screen(`<h1>${ok ? 'Correct' : 'Not correct'}</h1><p>${ok ? 'You gave the right digits.' : `The right answer was ${want.split('').join(' ')}.`}</p><div class="row"><button class="go" id="go">Continue</button></div>`, [`${T.name}: practice`, '']);
+      $('go').focus(); on('go', () => (k ? ready(t, () => trial(2, 0, 0, 1)) : pract(1)));
+    });
+    const log = [];
+    const trial = (len, k, hits, best) => ask(len, [T.name, `${len} digits`], (ok) => {
+      log.push([len, ok]); const h = hits + ok; const b = ok ? len : best;
+      if (k === 0) trial(len, 1, h, b);
+      else if (h && len < 11) trial(len + 1, 0, 0, b);
+      else { S.extra[t] = log; endPart(t, b); }
+    });
+    pract(0);
+  }
+
+  // ---------- symbol matching ----------
+  function symbols(t) {
+    S.tries[t] = (S.tries[t] || 0) + 1; save();
+    const R = E.rng(`${S.seed}|${t}|${S.tries[t]}`); const map = R.shuffle([1, 1, 1, 2, 2, 2, 3, 3, 3]);
+    const run = (isPractice) => {
+      const key = [1, 2, 3].map((d) => `<div>${map.map((m, i) => (m === d ? E.glyph(i) : '')).join('')}<b>${d}</b></div>`).join('');
+      screen(`<div class="probe" id="p"></div><div class="key">${key}</div><div class="speed">${[1, 2, 3].map((d) => `<button data-d="${d}">${d}</button>`).join('')}</div><div class="fb" id="fb" role="status"></div>`, [`${TESTS[t].name}${isPractice ? ': practice' : ''}`, '']);
+      let cur = -1; let right = 0; let wrong = 0; let over = false; const t0 = performance.now();
+      let wait = false; // The published test pauses 250 ms after each answer.
+      const nextSym = () => { let x; do { x = R.int(0, 8); } while (x === cur); cur = x; $('p').innerHTML = E.glyph(cur); };
+      const hit = (d) => {
+        if (over || wait) return; const ok = map[cur] === d; if (ok) right++; else wrong++;
+        if (isPractice) { $('fb').className = `fb ${ok ? 'ok' : 'no'}`; $('fb').textContent = ok ? 'Correct' : `That symbol belongs to ${map[cur]}`; if (right >= 8) { over = true; later(() => ready(t, () => run(false)), 500); return; } }
+        wait = true; $('p').innerHTML = ''; later(() => { wait = false; nextSym(); }, 250);
+      };
+      app.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (e.pointerType === 'touch') S.touch = true; hit(+b.dataset.d); }));
+      onKey = (e) => { if (/^[123]$/.test(e.key)) hit(+e.key); };
+      nextSym();
+      if (!isPractice) {
+        $('bar').hidden = false; $('bar').className = '';
+        const id = setInterval(() => {
+          const left = 1 - (performance.now() - t0) / 90000; $('bar').firstElementChild.style.transform = `scaleX(${Math.max(0, left)})`;
+          if (left <= 0 && !over) {
+            over = true;
+            // Errors above the usual 5 percent cost half a point, so random key presses score about zero.
+            const extra = Math.max(0, wrong - 0.05 * (right + wrong));
+            S.extra[t] = { right, wrong }; endPart(t, Math.max(0, Math.round((right - extra / 2) * 10) / 10));
+          }
+        }, 100); stops.push(() => clearInterval(id));
+      }
+    };
+    run(true);
+  }
+
+  // ---------- choice speed ----------
+  function choices(t) {
+    S.tries[t] = (S.tries[t] || 0) + 1; save();
+    const R = E.rng(`${S.seed}|${t}|${S.tries[t]}`); const COL = ['#257de0', '#f47230'];
+    const run = (isPractice) => {
+      const n = isPractice ? 6 : 30; const log = []; let shown = 0; let want = 0; let live = false; let k = 0;
+      screen('<div class="arrows" id="a"></div><div class="speed"><button data-d="-1" aria-label="Left">&larr;</button><button data-d="1" aria-label="Right">&rarr;</button></div><div class="fb" id="fb" role="status"></div>', [`${TESTS[t].name}${isPractice ? ': practice' : ''}`, `1 of ${n}`]);
+      const next = () => {
+        if (k >= n) {
+          if (isPractice) { ready(t, () => run(false)); return; }
+          const acc = log.filter((x) => x.ok).length / n; let good = log.filter((x) => x.ok).map((x) => x.ms).sort((a, b) => a - b);
+          // The published test drops times below 500 ms. Do the same if enough rounds remain.
+          const slow = good.filter((x) => x >= 500); if (slow.length >= n / 2) good = slow;
+          const med = good.length ? (good[Math.floor((good.length - 1) / 2)] + good[Math.ceil((good.length - 1) / 2)]) / 2 : 5000;
+          // Accuracy below the usual 95 percent makes the time longer, so fast guesses do not help.
+          S.extra[t] = { median: Math.round(med), accuracy: Math.round(acc * 100) };
+          endPart(t, Math.round(Math.min(5000, med * Math.max(1, (0.95 / Math.max(acc, 0.05)) ** 3)))); return;
+        }
+        $('a').innerHTML = ''; $('count').textContent = `${k + 1} of ${n}`;
+        later(() => {
+          const swap = R() < 0.5; want = R.pick([-1, 1]); const odd = R.int(0, 2);
+          const dirs = [0, 1, 2].map((i) => (i === odd ? want : R.pick([-1, 1])));
+          $('a').innerHTML = E.arrowsSvg(odd, dirs, swap ? COL.slice().reverse() : COL);
+          // Time starts at the first drawn frame. The timer is a fallback if no frame comes.
+          let begun = false; const begin = () => { if (begun) return; begun = true; shown = performance.now(); live = true; };
+          requestAnimationFrame(begin); later(begin, 100);
+        }, 700 + R() * 800);
+      };
+      const hit = (d) => {
+        if (!live) return; live = false; const ok = d === want; log.push({ ok, ms: performance.now() - shown }); k++;
+        if (isPractice) { $('fb').className = `fb ${ok ? 'ok' : 'no'}`; $('fb').textContent = ok ? 'Correct' : 'Wrong direction. Look at the arrow with the different color.'; }
+        next();
+      };
+      app.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (e.pointerType === 'touch') S.touch = true; hit(+b.dataset.d); }));
+      onKey = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); hit(d); } };
+      next();
+    };
+    run(true);
+  }
+
+  // ---------- report ----------
+  function finish() {
+    if (!S.done) {
+      S.done = true; S.live = null; save();
+      const c = N.score(S.raw, S.age).composites.FSIQ; const h = read(HIST, []);
+      h.push({ date: S.date, form: S.form, iq: c.score, lo: c.loAll, hi: c.hiAll }); write(HIST, h);
+    }
+    report();
+  }
+  const ord = (p) => { const v = p < 1 ? 'below the 1st' : p > 99 ? 'above the 99th' : null; if (v) return v; const n = Math.round(p); const s = n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return `${n}${s}`; };
+  const xOf = (v, l, w) => l + ((Math.min(150, Math.max(50, v)) - 50) / 100) * w;
+
+  function curve(c) {
+    const W = 520; const H = 170; const base = 138; const f = (v) => base - 112 * Math.exp(-((v - 100) ** 2) / 450);
+    const line = (to) => { let d = ''; for (let v = 50; v <= to + 0.01; v++) d += `${d ? 'L' : 'M'}${xOf(v, 10, 500).toFixed(1)} ${f(v).toFixed(1)}`; return d; };
+    const sc = Math.min(150, Math.max(50, c.score)); const x = xOf(sc, 10, 500);
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Normal curve. The score ${c.score} is marked."><path d="${line(sc)}L${x} ${base}L10 ${base}Z" fill="#cce3fd"/><path d="${line(150)}" fill="none" stroke="#5f5f5f" stroke-width="2"/><line x1="10" x2="510" y1="${base}" y2="${base}" stroke="#dcdcdc"/><line x1="${x}" x2="${x}" y1="${base}" y2="${f(sc)}" stroke="#257de0" stroke-width="2"/><circle cx="${x}" cy="${f(sc)}" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>${[55, 70, 85, 100, 115, 130, 145].map((v) => `<text x="${xOf(v, 10, 500)}" y="158" text-anchor="middle" font-size="13" fill="#5f5f5f">${v}</text>`).join('')}</svg>`;
+  }
+  function profile(C) {
+    const ids = Object.keys(INDEX); const L = 190; const PW = 560; const W = 820; const rh = 44; const H = ids.length * rh + 40;
+    let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Index scores with likely ranges. The table below holds the same values."><rect x="${xOf(90, L, PW)}" y="0" width="${xOf(110, L, PW) - xOf(90, L, PW)}" height="${H - 32}" fill="#f0f0f0"/><text x="${xOf(100, L, PW)}" y="${H - 38}" text-anchor="middle" font-size="12" fill="#5f5f5f">Average</text>`;
+    for (const v of [55, 70, 85, 100, 115, 130, 145]) o += `<line x1="${xOf(v, L, PW)}" x2="${xOf(v, L, PW)}" y1="0" y2="${H - 32}" stroke="#dcdcdc"/><text x="${xOf(v, L, PW)}" y="${H - 14}" text-anchor="middle" font-size="13" fill="#5f5f5f">${v}</text>`;
+    ids.forEach((id, i) => {
+      const c = C[id]; const y = i * rh + 20; const X = (v) => xOf(v, L, PW).toFixed(1);
+      o += `<text x="0" y="${y + 5}" font-size="15" fill="#191919">${INDEX[id][0]}</text><line x1="${X(c.loAll)}" x2="${X(c.hiAll)}" y1="${y}" y2="${y}" stroke="#84b9f3" stroke-width="2"/><line x1="${X(c.lo)}" x2="${X(c.hi)}" y1="${y}" y2="${y}" stroke="#84b9f3" stroke-width="6" stroke-linecap="round"/><circle cx="${X(c.score)}" cy="${y}" r="7" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="${W}" y="${y + 5}" text-anchor="end" font-size="16" font-weight="600" fill="#191919">${c.score}</text><rect class="hit" data-id="${id}" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="transparent"/>`;
+    });
+    return `${o}</svg>`;
+  }
+
+  function checks() {
+    const out = [];
+    const away = Object.entries(S.blurs).filter(([, n]) => n);
+    if (away.length) out.push(`You left the test window during: ${away.map(([t]) => TESTS[t].name).join(', ')}.`);
+    for (const t of ['matrix', 'series', 'rotation', 'folding']) { const q = (S.resp[t] || []).filter((r) => r && r.ms < 3000 && !r.ok).length; if (q >= 3) out.push(`${TESTS[t].name}: ${q} wrong answers took less than 3 seconds. They look like fast guesses.`); }
+    for (const t of Object.keys(TESTS)) { const q = (S.resp[t] || []).filter((r) => r && r.late && r.a === null).length; if (q >= 4) out.push(`${TESTS[t].name}: time ran out on ${q} questions with no answer.`); }
+    const y = S.extra.symbol; if (y && y.wrong > 0.2 * (y.right + y.wrong)) out.push('Symbol Matching: more than 20 percent of the answers were wrong.');
+    const z = S.extra.choice; if (z && z.accuracy < 80) out.push('Choice Speed: less than 80 percent of the answers were right.');
+    for (const t of ['digitsF', 'digitsB', 'symbol', 'choice']) if (S.tries[t] > 1) out.push(`${TESTS[t].name}: you started this part ${S.tries[t]} times.`);
+    if (read(HIST, []).length > 1) out.push('This was not your first attempt. Practice usually adds 3 to 5 points.');
+    if (S.touch) out.push('You used a touch screen for a speed part. Touch adds delay, so the Processing Speed score can be too low.');
+    return out;
+  }
+
+  function report() {
+    const r = N.score(S.raw, S.age); const C = r.composites; const F = C.FSIQ; const ids = Object.keys(INDEX);
+    const mean = ids.reduce((a, i) => a + C[i].score, 0) / 5; const gap = 12;
+    const hi = ids.filter((i) => C[i].score - mean >= gap); const lo = ids.filter((i) => mean - C[i].score >= gap);
+    const flags = checks(); const names = (a) => a.map((i) => `${INDEX[i][0]} (${C[i].score})`).join(', ');
+    const rawText = (t) => { const v = S.raw[t]; const m = N.tests[t].max; return m ? `${v} of ${m}` : t === 'choice' ? `${v} ms` : t === 'symbol' ? `${v} matches` : `${v} digits`; };
+    screen(`
+      <h1>Your report</h1><p class="mute">${S.date}. Age ${S.age}. Form ${S.form}.</p>
+      <div class="card hero"><div><div class="mute">Full scale IQ estimate</div><div class="n">${F.score}</div><div><b>${N.label(F.score)}</b></div></div>
+        <div>${curve(F)}</div></div>
+      <p>Your true score is most likely between <b>${F.loAll} and ${F.hiAll}</b>. The score is at the ${ord(F.pct)} percentile. This means that ${F.pct < 1 ? 'fewer than 1' : F.pct > 99 ? 'more than 99' : `about ${Math.round(F.pct)}`} in 100 people of your age score lower.</p>
+      ${S.english ? '' : `<div class="note"><b>Use the nonverbal score.</b> English is not your strongest language, so the two word subtests can be too low. Without them, your score is <b>${C.NVIQ.score}</b> (likely range ${C.NVIQ.loAll} to ${C.NVIQ.hiAll}).</div>`}
+      <h2>Five index scores</h2>
+      <div class="card"><div class="chart" id="ch">${profile(C)}<div id="tip" hidden></div></div>
+      <p class="small mute" style="margin:8px 0 0">The dot is your score. The thick line is the range from measurement error. The thin line adds the uncertainty of the norms.</p></div>
+      <p>${hi.length ? `Relative strength: ${names(hi)}. ` : ''}${lo.length ? `Relative weakness: ${names(lo)}. ` : ''}${hi.length || lo.length ? `These indexes are ${gap} or more points from your own average of ${Math.round(mean)}.` : `Your five indexes are close together. No index is ${gap} or more points from your own average of ${Math.round(mean)}.`} Smaller gaps are usually chance.</p>
+      <div class="scroll"><table><tr><th>Index</th><th>What it covers</th><th class="r">Score</th><th class="r">Likely range</th><th class="r">Percentile</th><th>Level</th></tr>
+      ${ids.concat('NVIQ').map((i) => `<tr><td>${INDEX[i] ? INDEX[i][0] : 'Nonverbal scale'}</td><td class="mute">${INDEX[i] ? INDEX[i][1] : 'the eight subtests without word questions'}</td><td class="r">${C[i].score}</td><td class="r">${C[i].loAll} to ${C[i].hiAll}</td><td class="r">${pc(C[i].pct)}</td><td>${N.label(C[i].score)}</td></tr>`).join('')}</table></div>
+      <h2>Ten subtests</h2><p class="small mute">Scaled scores run from 1 to 19. The average is 10, and most people score from 7 to 13.</p>
+      <div class="scroll"><table><tr><th>Subtest</th><th>Index</th><th class="r">Result</th><th class="r">Scaled</th><th class="r">Percentile</th><th>Source of the norms</th></tr>
+      ${ORDER.map((t) => `<tr><td>${TESTS[t].name}</td><td>${INDEX[TESTS[t].idx][0]}</td><td class="r">${rawText(t)}</td><td class="r">${r.tests[t].scaled}</td><td class="r">${pc(r.tests[t].pct)}</td><td class="mute">${N.tests[t].anchored ? 'Online volunteers, adjusted' : t === 'vocab' ? 'Model, word knowledge data' : t === 'analogy' ? 'Model, partly judged difficulty' : 'Model, published difficulty'}</td></tr>`).join('')}</table></div>
+      <h2>Quality of this session</h2>
+      ${flags.length ? `<p>These points can make the scores less accurate:</p><ul>${flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '<p>The session has no signs of guessing, interruption or lost time.</p>'}
+      <h2>How far you can trust this score</h2>
+      <ul>
+        <li>The design matches the major paid tests in structure and score scale. It does not match them in norms.</li>
+        <li>Paid clinical tests are standardized on a few thousand selected people. No group of people has taken these questions yet.</li>
+        <li>Four subtests use results from 6,000 to 36,000 online volunteers for each task. The norms are adjusted, because volunteers score higher than the general public. The size of that step is a judgment.</li>
+        <li>Four subtests use question difficulty from published studies of similar questions. The vocabulary subtest uses data on how many people know each word. The analogy subtest uses the same data, and a judgment of how hard each relation is.</li>
+        <li>The age correction uses mainly the standardization sample of a major paid test.</li>
+        <li>The likely range includes the uncertainty of the norms as well as the measurement error.</li>
+        <li>A second attempt is usually 3 to 5 points higher because of practice, even with new questions. A change of less than about 10 points is not a real change.</li>
+        <li>Scores above about 140 and below about 65 are rough, because few questions separate people there.</li>
+        <li>Do not use this report for a diagnosis, a school decision or a job decision.</li>
+      </ul>
+      <p class="small mute">Main sources: <a href="https://doi.org/10.1080/13803395.2021.2002269">Singh 2021</a>, <a href="https://doi.org/10.3389/fnagi.2020.00062">Rutter 2020</a>, <a href="https://doi.org/10.1017/S1355617709990385">Salthouse 2009</a>, <a href="https://doi.org/10.1177/0956797614567339">Hartshorne 2015</a>, <a href="https://doi.org/10.1016/j.intell.2014.01.004">Condon 2014</a>, <a href="https://doi.org/10.3758/BRM.42.2.525">Matzen 2010</a>, <a href="https://doi.org/10.3758/s13428-018-1077-9">Brysbaert 2019</a>, <a href="https://doi.org/10.3758/s13428-018-1152-2">Pahor 2019</a>, <a href="https://doi.org/10.3390/jintelligence6020020">Loe 2018</a>, <a href="https://doi.org/10.1016/j.intell.2018.01.003">Scharfen 2018</a>, and Canivez and Watkins 2010. Your answers stay on this computer.</p>
+      <div class="row noprint"><button class="go" id="pr">Print or save as PDF</button><button id="js">Download the data</button><button id="hm">Back to start</button></div>`);
+    on('pr', () => window.print()); on('hm', home);
+    on('js', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ session: S, scores: r }, null, 1)], { type: 'application/json' })); a.download = `test-result-${S.date}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+    const tip = $('tip'); const box = $('ch');
+    box.querySelectorAll('.hit').forEach((h) => {
+      h.addEventListener('pointermove', (e) => { const c = C[h.dataset.id]; const b = box.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = `<b>${INDEX[h.dataset.id][0]}: ${c.score}</b><br>Measurement range ${c.lo} to ${c.hi}<br>Likely range ${c.loAll} to ${c.hiAll}`; tip.style.left = `${Math.min(e.clientX - b.left + 14, b.width - 220)}px`; tip.style.top = `${e.clientY - b.top + 14}px`; });
+      h.addEventListener('pointerleave', () => { tip.hidden = true; });
+    });
+  }
+  const pc = (p) => (p < 1 ? '&lt;1' : p > 99 ? '&gt;99' : Math.round(p));
+
+  home();
+})();
+</script>
+</body>
+</html>
